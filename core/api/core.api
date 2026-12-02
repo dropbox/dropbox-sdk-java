@@ -11570,6 +11570,7 @@ public final class com/dropbox/core/v2/sharing/PendingUploadMode : java/lang/Enu
 }
 
 public final class com/dropbox/core/v2/sharing/PermissionDeniedReason {
+	public static final field FOLDER_CONTAINS_SHARED_FOLDER Lcom/dropbox/core/v2/sharing/PermissionDeniedReason;
 	public static final field FOLDER_IS_INSIDE_SHARED_FOLDER Lcom/dropbox/core/v2/sharing/PermissionDeniedReason;
 	public static final field FOLDER_IS_LIMITED_TEAM_FOLDER Lcom/dropbox/core/v2/sharing/PermissionDeniedReason;
 	public static final field OTHER Lcom/dropbox/core/v2/sharing/PermissionDeniedReason;
@@ -11589,6 +11590,7 @@ public final class com/dropbox/core/v2/sharing/PermissionDeniedReason {
 	public fun getInsufficientPlanValue ()Lcom/dropbox/core/v2/sharing/InsufficientPlan;
 	public fun hashCode ()I
 	public static fun insufficientPlan (Lcom/dropbox/core/v2/sharing/InsufficientPlan;)Lcom/dropbox/core/v2/sharing/PermissionDeniedReason;
+	public fun isFolderContainsSharedFolder ()Z
 	public fun isFolderIsInsideSharedFolder ()Z
 	public fun isFolderIsLimitedTeamFolder ()Z
 	public fun isInsufficientPlan ()Z
@@ -11611,6 +11613,7 @@ public final class com/dropbox/core/v2/sharing/PermissionDeniedReason {
 }
 
 public final class com/dropbox/core/v2/sharing/PermissionDeniedReason$Tag : java/lang/Enum {
+	public static final field FOLDER_CONTAINS_SHARED_FOLDER Lcom/dropbox/core/v2/sharing/PermissionDeniedReason$Tag;
 	public static final field FOLDER_IS_INSIDE_SHARED_FOLDER Lcom/dropbox/core/v2/sharing/PermissionDeniedReason$Tag;
 	public static final field FOLDER_IS_LIMITED_TEAM_FOLDER Lcom/dropbox/core/v2/sharing/PermissionDeniedReason$Tag;
 	public static final field INSUFFICIENT_PLAN Lcom/dropbox/core/v2/sharing/PermissionDeniedReason$Tag;
@@ -12739,6 +12742,8 @@ public class com/dropbox/core/v2/sharing/UnshareFileErrorException : com/dropbox
 }
 
 public final class com/dropbox/core/v2/sharing/UnshareFolderError {
+	public static final field FOLDER_CONTAINS_SHARED_FOLDER Lcom/dropbox/core/v2/sharing/UnshareFolderError;
+	public static final field FOLDER_IS_INSIDE_SHARED_FOLDER Lcom/dropbox/core/v2/sharing/UnshareFolderError;
 	public static final field NO_PERMISSION Lcom/dropbox/core/v2/sharing/UnshareFolderError;
 	public static final field OTHER Lcom/dropbox/core/v2/sharing/UnshareFolderError;
 	public static final field TEAM_FOLDER Lcom/dropbox/core/v2/sharing/UnshareFolderError;
@@ -12748,6 +12753,8 @@ public final class com/dropbox/core/v2/sharing/UnshareFolderError {
 	public fun getAccessErrorValue ()Lcom/dropbox/core/v2/sharing/SharedFolderAccessError;
 	public fun hashCode ()I
 	public fun isAccessError ()Z
+	public fun isFolderContainsSharedFolder ()Z
+	public fun isFolderIsInsideSharedFolder ()Z
 	public fun isNoPermission ()Z
 	public fun isOther ()Z
 	public fun isTeamFolder ()Z
@@ -12759,6 +12766,8 @@ public final class com/dropbox/core/v2/sharing/UnshareFolderError {
 
 public final class com/dropbox/core/v2/sharing/UnshareFolderError$Tag : java/lang/Enum {
 	public static final field ACCESS_ERROR Lcom/dropbox/core/v2/sharing/UnshareFolderError$Tag;
+	public static final field FOLDER_CONTAINS_SHARED_FOLDER Lcom/dropbox/core/v2/sharing/UnshareFolderError$Tag;
+	public static final field FOLDER_IS_INSIDE_SHARED_FOLDER Lcom/dropbox/core/v2/sharing/UnshareFolderError$Tag;
 	public static final field NO_PERMISSION Lcom/dropbox/core/v2/sharing/UnshareFolderError$Tag;
 	public static final field OTHER Lcom/dropbox/core/v2/sharing/UnshareFolderError$Tag;
 	public static final field TEAM_FOLDER Lcom/dropbox/core/v2/sharing/UnshareFolderError$Tag;
