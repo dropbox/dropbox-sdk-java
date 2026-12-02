@@ -95,6 +95,10 @@ public final class PermissionDeniedReason {
         RESTRICTED_BY_PARENT_FOLDER,
         INSUFFICIENT_PLAN, // InsufficientPlan
         /**
+         * Folder contains another shared folder.
+         */
+        FOLDER_CONTAINS_SHARED_FOLDER,
+        /**
          * Catch-all used for unknown tag values returned by the Dropbox
          * servers.
          *
@@ -162,6 +166,10 @@ public final class PermissionDeniedReason {
      * Policy cannot be changed due to restrictions from parent folder.
      */
     public static final PermissionDeniedReason RESTRICTED_BY_PARENT_FOLDER = new PermissionDeniedReason().withTag(Tag.RESTRICTED_BY_PARENT_FOLDER);
+    /**
+     * Folder contains another shared folder.
+     */
+    public static final PermissionDeniedReason FOLDER_CONTAINS_SHARED_FOLDER = new PermissionDeniedReason().withTag(Tag.FOLDER_CONTAINS_SHARED_FOLDER);
     /**
      * Catch-all used for unknown tag values returned by the Dropbox servers.
      *
@@ -428,6 +436,17 @@ public final class PermissionDeniedReason {
     }
 
     /**
+     * Returns {@code true} if this instance has the tag {@link
+     * Tag#FOLDER_CONTAINS_SHARED_FOLDER}, {@code false} otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#FOLDER_CONTAINS_SHARED_FOLDER}, {@code false} otherwise.
+     */
+    public boolean isFolderContainsSharedFolder() {
+        return this._tag == Tag.FOLDER_CONTAINS_SHARED_FOLDER;
+    }
+
+    /**
      * Returns {@code true} if this instance has the tag {@link Tag#OTHER},
      * {@code false} otherwise.
      *
@@ -491,6 +510,8 @@ public final class PermissionDeniedReason {
                     return true;
                 case INSUFFICIENT_PLAN:
                     return (this.insufficientPlanValue == other.insufficientPlanValue) || (this.insufficientPlanValue.equals(other.insufficientPlanValue));
+                case FOLDER_CONTAINS_SHARED_FOLDER:
+                    return true;
                 case OTHER:
                     return true;
                 default:
@@ -591,6 +612,10 @@ public final class PermissionDeniedReason {
                     g.writeEndObject();
                     break;
                 }
+                case FOLDER_CONTAINS_SHARED_FOLDER: {
+                    g.writeString("folder_contains_shared_folder");
+                    break;
+                }
                 default: {
                     g.writeString("other");
                 }
@@ -661,6 +686,9 @@ public final class PermissionDeniedReason {
                 InsufficientPlan fieldValue = null;
                 fieldValue = InsufficientPlan.Serializer.INSTANCE.deserialize(p, true);
                 value = PermissionDeniedReason.insufficientPlan(fieldValue);
+            }
+            else if ("folder_contains_shared_folder".equals(tag)) {
+                value = PermissionDeniedReason.FOLDER_CONTAINS_SHARED_FOLDER;
             }
             else {
                 value = PermissionDeniedReason.OTHER;

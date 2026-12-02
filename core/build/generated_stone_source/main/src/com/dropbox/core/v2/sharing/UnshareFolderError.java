@@ -47,6 +47,14 @@ public final class UnshareFolderError {
          */
         TOO_MANY_FILES,
         /**
+         * This shared folder is inside another shared folder
+         */
+        FOLDER_IS_INSIDE_SHARED_FOLDER,
+        /**
+         * This shared folder contains another shared folder.
+         */
+        FOLDER_CONTAINS_SHARED_FOLDER,
+        /**
          * Catch-all used for unknown tag values returned by the Dropbox
          * servers.
          *
@@ -69,6 +77,14 @@ public final class UnshareFolderError {
      * This shared folder has too many files to be unshared.
      */
     public static final UnshareFolderError TOO_MANY_FILES = new UnshareFolderError().withTag(Tag.TOO_MANY_FILES);
+    /**
+     * This shared folder is inside another shared folder
+     */
+    public static final UnshareFolderError FOLDER_IS_INSIDE_SHARED_FOLDER = new UnshareFolderError().withTag(Tag.FOLDER_IS_INSIDE_SHARED_FOLDER);
+    /**
+     * This shared folder contains another shared folder.
+     */
+    public static final UnshareFolderError FOLDER_CONTAINS_SHARED_FOLDER = new UnshareFolderError().withTag(Tag.FOLDER_CONTAINS_SHARED_FOLDER);
     /**
      * Catch-all used for unknown tag values returned by the Dropbox servers.
      *
@@ -212,6 +228,28 @@ public final class UnshareFolderError {
     }
 
     /**
+     * Returns {@code true} if this instance has the tag {@link
+     * Tag#FOLDER_IS_INSIDE_SHARED_FOLDER}, {@code false} otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#FOLDER_IS_INSIDE_SHARED_FOLDER}, {@code false} otherwise.
+     */
+    public boolean isFolderIsInsideSharedFolder() {
+        return this._tag == Tag.FOLDER_IS_INSIDE_SHARED_FOLDER;
+    }
+
+    /**
+     * Returns {@code true} if this instance has the tag {@link
+     * Tag#FOLDER_CONTAINS_SHARED_FOLDER}, {@code false} otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#FOLDER_CONTAINS_SHARED_FOLDER}, {@code false} otherwise.
+     */
+    public boolean isFolderContainsSharedFolder() {
+        return this._tag == Tag.FOLDER_CONTAINS_SHARED_FOLDER;
+    }
+
+    /**
      * Returns {@code true} if this instance has the tag {@link Tag#OTHER},
      * {@code false} otherwise.
      *
@@ -252,6 +290,10 @@ public final class UnshareFolderError {
                 case NO_PERMISSION:
                     return true;
                 case TOO_MANY_FILES:
+                    return true;
+                case FOLDER_IS_INSIDE_SHARED_FOLDER:
+                    return true;
+                case FOLDER_CONTAINS_SHARED_FOLDER:
                     return true;
                 case OTHER:
                     return true;
@@ -310,6 +352,14 @@ public final class UnshareFolderError {
                     g.writeString("too_many_files");
                     break;
                 }
+                case FOLDER_IS_INSIDE_SHARED_FOLDER: {
+                    g.writeString("folder_is_inside_shared_folder");
+                    break;
+                }
+                case FOLDER_CONTAINS_SHARED_FOLDER: {
+                    g.writeString("folder_contains_shared_folder");
+                    break;
+                }
                 default: {
                     g.writeString("other");
                 }
@@ -348,6 +398,12 @@ public final class UnshareFolderError {
             }
             else if ("too_many_files".equals(tag)) {
                 value = UnshareFolderError.TOO_MANY_FILES;
+            }
+            else if ("folder_is_inside_shared_folder".equals(tag)) {
+                value = UnshareFolderError.FOLDER_IS_INSIDE_SHARED_FOLDER;
+            }
+            else if ("folder_contains_shared_folder".equals(tag)) {
+                value = UnshareFolderError.FOLDER_CONTAINS_SHARED_FOLDER;
             }
             else {
                 value = UnshareFolderError.OTHER;
