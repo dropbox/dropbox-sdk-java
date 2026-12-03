@@ -1978,6 +1978,10 @@ public final class EventType {
          */
         SSO_REMOVE_LOGOUT_URL, // SsoRemoveLogoutUrlType
         /**
+         * (team_folders) Retrieved file from frozen folder
+         */
+        RETRIEVE_FROZEN_FILE, // RetrieveFrozenFileType
+        /**
          * (team_folders) Changed archival status of team folder
          */
         TEAM_FOLDER_CHANGE_STATUS, // TeamFolderChangeStatusType
@@ -3206,6 +3210,7 @@ public final class EventType {
     private SsoRemoveCertType ssoRemoveCertValue;
     private SsoRemoveLoginUrlType ssoRemoveLoginUrlValue;
     private SsoRemoveLogoutUrlType ssoRemoveLogoutUrlValue;
+    private RetrieveFrozenFileType retrieveFrozenFileValue;
     private TeamFolderChangeStatusType teamFolderChangeStatusValue;
     private TeamFolderCreateType teamFolderCreateValue;
     private TeamFolderDowngradeType teamFolderDowngradeValue;
@@ -11457,6 +11462,23 @@ public final class EventType {
         EventType result = new EventType();
         result._tag = _tag;
         result.ssoRemoveLogoutUrlValue = ssoRemoveLogoutUrlValue;
+        return result;
+    }
+
+    /**
+     * The type of the event with description.
+     *
+     * @param retrieveFrozenFileValue  (team_folders) Retrieved file from frozen
+     *     folder. Must not be {@code null}.
+     * @param _tag  Discriminating tag for this instance.
+     *
+     * @throws IllegalArgumentException  If any argument does not meet its
+     *     preconditions.
+     */
+    private EventType withTagAndRetrieveFrozenFile(Tag _tag, RetrieveFrozenFileType retrieveFrozenFileValue) {
+        EventType result = new EventType();
+        result._tag = _tag;
+        result.retrieveFrozenFileValue = retrieveFrozenFileValue;
         return result;
     }
 
@@ -38269,6 +38291,56 @@ public final class EventType {
 
     /**
      * Returns {@code true} if this instance has the tag {@link
+     * Tag#RETRIEVE_FROZEN_FILE}, {@code false} otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#RETRIEVE_FROZEN_FILE}, {@code false} otherwise.
+     */
+    public boolean isRetrieveFrozenFile() {
+        return this._tag == Tag.RETRIEVE_FROZEN_FILE;
+    }
+
+    /**
+     * Returns an instance of {@code EventType} that has its tag set to {@link
+     * Tag#RETRIEVE_FROZEN_FILE}.
+     *
+     * <p> (team_folders) Retrieved file from frozen folder </p>
+     *
+     * @param value  value to assign to this instance.
+     *
+     * @return Instance of {@code EventType} with its tag set to {@link
+     *     Tag#RETRIEVE_FROZEN_FILE}.
+     *
+     * @throws IllegalArgumentException  if {@code value} is {@code null}.
+     */
+    public static EventType retrieveFrozenFile(RetrieveFrozenFileType value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value is null");
+        }
+        return new EventType().withTagAndRetrieveFrozenFile(Tag.RETRIEVE_FROZEN_FILE, value);
+    }
+
+    /**
+     * (team_folders) Retrieved file from frozen folder
+     *
+     * <p> This instance must be tagged as {@link Tag#RETRIEVE_FROZEN_FILE}.
+     * </p>
+     *
+     * @return The {@link RetrieveFrozenFileType} value associated with this
+     *     instance if {@link #isRetrieveFrozenFile} is {@code true}.
+     *
+     * @throws IllegalStateException  If {@link #isRetrieveFrozenFile} is {@code
+     *     false}.
+     */
+    public RetrieveFrozenFileType getRetrieveFrozenFileValue() {
+        if (this._tag != Tag.RETRIEVE_FROZEN_FILE) {
+            throw new IllegalStateException("Invalid tag: required Tag.RETRIEVE_FROZEN_FILE, but was Tag." + this._tag.name());
+        }
+        return retrieveFrozenFileValue;
+    }
+
+    /**
+     * Returns {@code true} if this instance has the tag {@link
      * Tag#TEAM_FOLDER_CHANGE_STATUS}, {@code false} otherwise.
      *
      * @return {@code true} if this instance is tagged as {@link
@@ -47581,6 +47653,7 @@ public final class EventType {
             this.ssoRemoveCertValue,
             this.ssoRemoveLoginUrlValue,
             this.ssoRemoveLogoutUrlValue,
+            this.retrieveFrozenFileValue,
             this.teamFolderChangeStatusValue,
             this.teamFolderCreateValue,
             this.teamFolderDowngradeValue,
@@ -48714,6 +48787,8 @@ public final class EventType {
                     return (this.ssoRemoveLoginUrlValue == other.ssoRemoveLoginUrlValue) || (this.ssoRemoveLoginUrlValue.equals(other.ssoRemoveLoginUrlValue));
                 case SSO_REMOVE_LOGOUT_URL:
                     return (this.ssoRemoveLogoutUrlValue == other.ssoRemoveLogoutUrlValue) || (this.ssoRemoveLogoutUrlValue.equals(other.ssoRemoveLogoutUrlValue));
+                case RETRIEVE_FROZEN_FILE:
+                    return (this.retrieveFrozenFileValue == other.retrieveFrozenFileValue) || (this.retrieveFrozenFileValue.equals(other.retrieveFrozenFileValue));
                 case TEAM_FOLDER_CHANGE_STATUS:
                     return (this.teamFolderChangeStatusValue == other.teamFolderChangeStatusValue) || (this.teamFolderChangeStatusValue.equals(other.teamFolderChangeStatusValue));
                 case TEAM_FOLDER_CREATE:
@@ -52397,6 +52472,13 @@ public final class EventType {
                     g.writeEndObject();
                     break;
                 }
+                case RETRIEVE_FROZEN_FILE: {
+                    g.writeStartObject();
+                    writeTag("retrieve_frozen_file", g);
+                    RetrieveFrozenFileType.Serializer.INSTANCE.serialize(value.retrieveFrozenFileValue, g, true);
+                    g.writeEndObject();
+                    break;
+                }
                 case TEAM_FOLDER_CHANGE_STATUS: {
                     g.writeStartObject();
                     writeTag("team_folder_change_status", g);
@@ -55977,6 +56059,11 @@ public final class EventType {
                 SsoRemoveLogoutUrlType fieldValue = null;
                 fieldValue = SsoRemoveLogoutUrlType.Serializer.INSTANCE.deserialize(p, true);
                 value = EventType.ssoRemoveLogoutUrl(fieldValue);
+            }
+            else if ("retrieve_frozen_file".equals(tag)) {
+                RetrieveFrozenFileType fieldValue = null;
+                fieldValue = RetrieveFrozenFileType.Serializer.INSTANCE.deserialize(p, true);
+                value = EventType.retrieveFrozenFile(fieldValue);
             }
             else if ("team_folder_change_status".equals(tag)) {
                 TeamFolderChangeStatusType fieldValue = null;
