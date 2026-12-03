@@ -21988,6 +21988,7 @@ public final class com/dropbox/core/v2/teamlog/EventDetails {
 	public fun getResellerSupportChangePolicyDetailsValue ()Lcom/dropbox/core/v2/teamlog/ResellerSupportChangePolicyDetails;
 	public fun getResellerSupportSessionEndDetailsValue ()Lcom/dropbox/core/v2/teamlog/ResellerSupportSessionEndDetails;
 	public fun getResellerSupportSessionStartDetailsValue ()Lcom/dropbox/core/v2/teamlog/ResellerSupportSessionStartDetails;
+	public fun getRetrieveFrozenFileDetailsValue ()Lcom/dropbox/core/v2/teamlog/RetrieveFrozenFileDetails;
 	public fun getRewindFolderDetailsValue ()Lcom/dropbox/core/v2/teamlog/RewindFolderDetails;
 	public fun getRewindPolicyChangedDetailsValue ()Lcom/dropbox/core/v2/teamlog/RewindPolicyChangedDetails;
 	public fun getRiscSecurityEventDetailsValue ()Lcom/dropbox/core/v2/teamlog/RiscSecurityEventDetails;
@@ -22669,6 +22670,7 @@ public final class com/dropbox/core/v2/teamlog/EventDetails {
 	public fun isResellerSupportChangePolicyDetails ()Z
 	public fun isResellerSupportSessionEndDetails ()Z
 	public fun isResellerSupportSessionStartDetails ()Z
+	public fun isRetrieveFrozenFileDetails ()Z
 	public fun isRewindFolderDetails ()Z
 	public fun isRewindPolicyChangedDetails ()Z
 	public fun isRiscSecurityEventDetails ()Z
@@ -23081,6 +23083,7 @@ public final class com/dropbox/core/v2/teamlog/EventDetails {
 	public static fun resellerSupportChangePolicyDetails (Lcom/dropbox/core/v2/teamlog/ResellerSupportChangePolicyDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun resellerSupportSessionEndDetails (Lcom/dropbox/core/v2/teamlog/ResellerSupportSessionEndDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun resellerSupportSessionStartDetails (Lcom/dropbox/core/v2/teamlog/ResellerSupportSessionStartDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
+	public static fun retrieveFrozenFileDetails (Lcom/dropbox/core/v2/teamlog/RetrieveFrozenFileDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun rewindFolderDetails (Lcom/dropbox/core/v2/teamlog/RewindFolderDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun rewindPolicyChangedDetails (Lcom/dropbox/core/v2/teamlog/RewindPolicyChangedDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun riscSecurityEventDetails (Lcom/dropbox/core/v2/teamlog/RiscSecurityEventDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
@@ -23732,6 +23735,7 @@ public final class com/dropbox/core/v2/teamlog/EventDetails$Tag : java/lang/Enum
 	public static final field RESELLER_SUPPORT_CHANGE_POLICY_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field RESELLER_SUPPORT_SESSION_END_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field RESELLER_SUPPORT_SESSION_START_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
+	public static final field RETRIEVE_FROZEN_FILE_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field REWIND_FOLDER_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field REWIND_POLICY_CHANGED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field RISC_SECURITY_EVENT_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
@@ -24579,6 +24583,7 @@ public final class com/dropbox/core/v2/teamlog/EventType {
 	public fun getResellerSupportChangePolicyValue ()Lcom/dropbox/core/v2/teamlog/ResellerSupportChangePolicyType;
 	public fun getResellerSupportSessionEndValue ()Lcom/dropbox/core/v2/teamlog/ResellerSupportSessionEndType;
 	public fun getResellerSupportSessionStartValue ()Lcom/dropbox/core/v2/teamlog/ResellerSupportSessionStartType;
+	public fun getRetrieveFrozenFileValue ()Lcom/dropbox/core/v2/teamlog/RetrieveFrozenFileType;
 	public fun getRewindFolderValue ()Lcom/dropbox/core/v2/teamlog/RewindFolderType;
 	public fun getRewindPolicyChangedValue ()Lcom/dropbox/core/v2/teamlog/RewindPolicyChangedType;
 	public fun getRiscSecurityEventValue ()Lcom/dropbox/core/v2/teamlog/RiscSecurityEventType;
@@ -25259,6 +25264,7 @@ public final class com/dropbox/core/v2/teamlog/EventType {
 	public fun isResellerSupportChangePolicy ()Z
 	public fun isResellerSupportSessionEnd ()Z
 	public fun isResellerSupportSessionStart ()Z
+	public fun isRetrieveFrozenFile ()Z
 	public fun isRewindFolder ()Z
 	public fun isRewindPolicyChanged ()Z
 	public fun isRiscSecurityEvent ()Z
@@ -25670,6 +25676,7 @@ public final class com/dropbox/core/v2/teamlog/EventType {
 	public static fun resellerSupportChangePolicy (Lcom/dropbox/core/v2/teamlog/ResellerSupportChangePolicyType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun resellerSupportSessionEnd (Lcom/dropbox/core/v2/teamlog/ResellerSupportSessionEndType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun resellerSupportSessionStart (Lcom/dropbox/core/v2/teamlog/ResellerSupportSessionStartType;)Lcom/dropbox/core/v2/teamlog/EventType;
+	public static fun retrieveFrozenFile (Lcom/dropbox/core/v2/teamlog/RetrieveFrozenFileType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun rewindFolder (Lcom/dropbox/core/v2/teamlog/RewindFolderType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun rewindPolicyChanged (Lcom/dropbox/core/v2/teamlog/RewindPolicyChangedType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun riscSecurityEvent (Lcom/dropbox/core/v2/teamlog/RiscSecurityEventType;)Lcom/dropbox/core/v2/teamlog/EventType;
@@ -26320,6 +26327,7 @@ public final class com/dropbox/core/v2/teamlog/EventType$Tag : java/lang/Enum {
 	public static final field RESELLER_SUPPORT_CHANGE_POLICY Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field RESELLER_SUPPORT_SESSION_END Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field RESELLER_SUPPORT_SESSION_START Lcom/dropbox/core/v2/teamlog/EventType$Tag;
+	public static final field RETRIEVE_FROZEN_FILE Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field REWIND_FOLDER Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field REWIND_POLICY_CHANGED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field RISC_SECURITY_EVENT Lcom/dropbox/core/v2/teamlog/EventType$Tag;
@@ -26969,6 +26977,7 @@ public final class com/dropbox/core/v2/teamlog/EventTypeArg : java/lang/Enum {
 	public static final field RESELLER_SUPPORT_CHANGE_POLICY Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field RESELLER_SUPPORT_SESSION_END Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field RESELLER_SUPPORT_SESSION_START Lcom/dropbox/core/v2/teamlog/EventTypeArg;
+	public static final field RETRIEVE_FROZEN_FILE Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field REWIND_FOLDER Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field REWIND_POLICY_CHANGED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field RISC_SECURITY_EVENT Lcom/dropbox/core/v2/teamlog/EventTypeArg;
@@ -34677,6 +34686,30 @@ public class com/dropbox/core/v2/teamlog/ResellerSupportSessionStartDetails {
 }
 
 public class com/dropbox/core/v2/teamlog/ResellerSupportSessionStartType {
+	protected final field description Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDescription ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun toStringMultiline ()Ljava/lang/String;
+}
+
+public class com/dropbox/core/v2/teamlog/RetrieveFrozenFileDetails {
+	protected final field destAssetIndex J
+	protected final field parentAssetIndex J
+	protected final field srcAssetIndex J
+	public fun <init> (JJJ)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDestAssetIndex ()J
+	public fun getParentAssetIndex ()J
+	public fun getSrcAssetIndex ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun toStringMultiline ()Ljava/lang/String;
+}
+
+public class com/dropbox/core/v2/teamlog/RetrieveFrozenFileType {
 	protected final field description Ljava/lang/String;
 	public fun <init> (Ljava/lang/String;)V
 	public fun equals (Ljava/lang/Object;)Z

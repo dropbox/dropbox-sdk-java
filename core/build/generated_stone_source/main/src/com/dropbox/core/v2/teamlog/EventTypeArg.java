@@ -1952,6 +1952,10 @@ public enum EventTypeArg {
      */
     SSO_REMOVE_LOGOUT_URL,
     /**
+     * (team_folders) Retrieved file from frozen folder
+     */
+    RETRIEVE_FROZEN_FILE,
+    /**
      * (team_folders) Changed archival status of team folder
      */
     TEAM_FOLDER_CHANGE_STATUS,
@@ -4582,6 +4586,10 @@ public enum EventTypeArg {
                     g.writeString("sso_remove_logout_url");
                     break;
                 }
+                case RETRIEVE_FROZEN_FILE: {
+                    g.writeString("retrieve_frozen_file");
+                    break;
+                }
                 case TEAM_FOLDER_CHANGE_STATUS: {
                     g.writeString("team_folder_change_status");
                     break;
@@ -6705,6 +6713,9 @@ public enum EventTypeArg {
             }
             else if ("sso_remove_logout_url".equals(tag)) {
                 value = EventTypeArg.SSO_REMOVE_LOGOUT_URL;
+            }
+            else if ("retrieve_frozen_file".equals(tag)) {
+                value = EventTypeArg.RETRIEVE_FROZEN_FILE;
             }
             else if ("team_folder_change_status".equals(tag)) {
                 value = EventTypeArg.TEAM_FOLDER_CHANGE_STATUS;
