@@ -21580,6 +21580,7 @@ public final class com/dropbox/core/v2/teamlog/EventDetails {
 	public static fun folderOverviewDescriptionChangedDetails (Lcom/dropbox/core/v2/teamlog/FolderOverviewDescriptionChangedDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun folderOverviewItemPinnedDetails (Lcom/dropbox/core/v2/teamlog/FolderOverviewItemPinnedDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun folderOverviewItemUnpinnedDetails (Lcom/dropbox/core/v2/teamlog/FolderOverviewItemUnpinnedDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
+	public static fun freezeTeamFolderDetails (Lcom/dropbox/core/v2/teamlog/FreezeTeamFolderDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public fun getAccountCaptureChangeAvailabilityDetailsValue ()Lcom/dropbox/core/v2/teamlog/AccountCaptureChangeAvailabilityDetails;
 	public fun getAccountCaptureChangePolicyDetailsValue ()Lcom/dropbox/core/v2/teamlog/AccountCaptureChangePolicyDetails;
 	public fun getAccountCaptureMigrateAccountDetailsValue ()Lcom/dropbox/core/v2/teamlog/AccountCaptureMigrateAccountDetails;
@@ -21777,6 +21778,7 @@ public final class com/dropbox/core/v2/teamlog/EventDetails {
 	public fun getFolderOverviewDescriptionChangedDetailsValue ()Lcom/dropbox/core/v2/teamlog/FolderOverviewDescriptionChangedDetails;
 	public fun getFolderOverviewItemPinnedDetailsValue ()Lcom/dropbox/core/v2/teamlog/FolderOverviewItemPinnedDetails;
 	public fun getFolderOverviewItemUnpinnedDetailsValue ()Lcom/dropbox/core/v2/teamlog/FolderOverviewItemUnpinnedDetails;
+	public fun getFreezeTeamFolderDetailsValue ()Lcom/dropbox/core/v2/teamlog/FreezeTeamFolderDetails;
 	public fun getGoogleSsoChangePolicyDetailsValue ()Lcom/dropbox/core/v2/teamlog/GoogleSsoChangePolicyDetails;
 	public fun getGovernancePolicyAddFolderFailedDetailsValue ()Lcom/dropbox/core/v2/teamlog/GovernancePolicyAddFolderFailedDetails;
 	public fun getGovernancePolicyAddFoldersDetailsValue ()Lcom/dropbox/core/v2/teamlog/GovernancePolicyAddFoldersDetails;
@@ -22461,6 +22463,7 @@ public final class com/dropbox/core/v2/teamlog/EventDetails {
 	public fun isFolderOverviewDescriptionChangedDetails ()Z
 	public fun isFolderOverviewItemPinnedDetails ()Z
 	public fun isFolderOverviewItemUnpinnedDetails ()Z
+	public fun isFreezeTeamFolderDetails ()Z
 	public fun isGoogleSsoChangePolicyDetails ()Z
 	public fun isGovernancePolicyAddFolderFailedDetails ()Z
 	public fun isGovernancePolicyAddFoldersDetails ()Z
@@ -23532,6 +23535,7 @@ public final class com/dropbox/core/v2/teamlog/EventDetails$Tag : java/lang/Enum
 	public static final field FOLDER_OVERVIEW_DESCRIPTION_CHANGED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field FOLDER_OVERVIEW_ITEM_PINNED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field FOLDER_OVERVIEW_ITEM_UNPINNED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
+	public static final field FREEZE_TEAM_FOLDER_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field GOOGLE_SSO_CHANGE_POLICY_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field GOVERNANCE_POLICY_ADD_FOLDERS_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field GOVERNANCE_POLICY_ADD_FOLDER_FAILED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
@@ -24188,6 +24192,7 @@ public final class com/dropbox/core/v2/teamlog/EventType {
 	public static fun folderOverviewDescriptionChanged (Lcom/dropbox/core/v2/teamlog/FolderOverviewDescriptionChangedType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun folderOverviewItemPinned (Lcom/dropbox/core/v2/teamlog/FolderOverviewItemPinnedType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun folderOverviewItemUnpinned (Lcom/dropbox/core/v2/teamlog/FolderOverviewItemUnpinnedType;)Lcom/dropbox/core/v2/teamlog/EventType;
+	public static fun freezeTeamFolder (Lcom/dropbox/core/v2/teamlog/FreezeTeamFolderType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public fun getAccountCaptureChangeAvailabilityValue ()Lcom/dropbox/core/v2/teamlog/AccountCaptureChangeAvailabilityType;
 	public fun getAccountCaptureChangePolicyValue ()Lcom/dropbox/core/v2/teamlog/AccountCaptureChangePolicyType;
 	public fun getAccountCaptureMigrateAccountValue ()Lcom/dropbox/core/v2/teamlog/AccountCaptureMigrateAccountType;
@@ -24385,6 +24390,7 @@ public final class com/dropbox/core/v2/teamlog/EventType {
 	public fun getFolderOverviewDescriptionChangedValue ()Lcom/dropbox/core/v2/teamlog/FolderOverviewDescriptionChangedType;
 	public fun getFolderOverviewItemPinnedValue ()Lcom/dropbox/core/v2/teamlog/FolderOverviewItemPinnedType;
 	public fun getFolderOverviewItemUnpinnedValue ()Lcom/dropbox/core/v2/teamlog/FolderOverviewItemUnpinnedType;
+	public fun getFreezeTeamFolderValue ()Lcom/dropbox/core/v2/teamlog/FreezeTeamFolderType;
 	public fun getGoogleSsoChangePolicyValue ()Lcom/dropbox/core/v2/teamlog/GoogleSsoChangePolicyType;
 	public fun getGovernancePolicyAddFolderFailedValue ()Lcom/dropbox/core/v2/teamlog/GovernancePolicyAddFolderFailedType;
 	public fun getGovernancePolicyAddFoldersValue ()Lcom/dropbox/core/v2/teamlog/GovernancePolicyAddFoldersType;
@@ -25068,6 +25074,7 @@ public final class com/dropbox/core/v2/teamlog/EventType {
 	public fun isFolderOverviewDescriptionChanged ()Z
 	public fun isFolderOverviewItemPinned ()Z
 	public fun isFolderOverviewItemUnpinned ()Z
+	public fun isFreezeTeamFolder ()Z
 	public fun isGoogleSsoChangePolicy ()Z
 	public fun isGovernancePolicyAddFolderFailed ()Z
 	public fun isGovernancePolicyAddFolders ()Z
@@ -26137,6 +26144,7 @@ public final class com/dropbox/core/v2/teamlog/EventType$Tag : java/lang/Enum {
 	public static final field FOLDER_OVERVIEW_DESCRIPTION_CHANGED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field FOLDER_OVERVIEW_ITEM_PINNED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field FOLDER_OVERVIEW_ITEM_UNPINNED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
+	public static final field FREEZE_TEAM_FOLDER Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field GOOGLE_SSO_CHANGE_POLICY Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field GOVERNANCE_POLICY_ADD_FOLDERS Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field GOVERNANCE_POLICY_ADD_FOLDER_FAILED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
@@ -26790,6 +26798,7 @@ public final class com/dropbox/core/v2/teamlog/EventTypeArg : java/lang/Enum {
 	public static final field FOLDER_OVERVIEW_DESCRIPTION_CHANGED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field FOLDER_OVERVIEW_ITEM_PINNED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field FOLDER_OVERVIEW_ITEM_UNPINNED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
+	public static final field FREEZE_TEAM_FOLDER Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field GOOGLE_SSO_CHANGE_POLICY Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field GOVERNANCE_POLICY_ADD_FOLDERS Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field GOVERNANCE_POLICY_ADD_FOLDER_FAILED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
@@ -28802,6 +28811,24 @@ public class com/dropbox/core/v2/teamlog/FolderOverviewItemUnpinnedDetails {
 }
 
 public class com/dropbox/core/v2/teamlog/FolderOverviewItemUnpinnedType {
+	protected final field description Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDescription ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun toStringMultiline ()Ljava/lang/String;
+}
+
+public class com/dropbox/core/v2/teamlog/FreezeTeamFolderDetails {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun toStringMultiline ()Ljava/lang/String;
+}
+
+public class com/dropbox/core/v2/teamlog/FreezeTeamFolderType {
 	protected final field description Ljava/lang/String;
 	public fun <init> (Ljava/lang/String;)V
 	public fun equals (Ljava/lang/Object;)Z
