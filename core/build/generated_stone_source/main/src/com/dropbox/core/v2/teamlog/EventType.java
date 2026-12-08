@@ -1242,6 +1242,18 @@ public final class EventType {
          */
         PROTECT_REPORT_VIEW, // ProtectReportViewType
         /**
+         * (protect) Created a Dropbox Protect trusted collaborators list
+         */
+        PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED, // ProtectTrustedCollaboratorsListCreatedType
+        /**
+         * (protect) Deleted a Dropbox Protect trusted collaborators list
+         */
+        PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED, // ProtectTrustedCollaboratorsListDeletedType
+        /**
+         * (protect) Modified a Dropbox Protect trusted collaborators list
+         */
+        PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED, // ProtectTrustedCollaboratorsListModifiedType
+        /**
          * (reports) Created Classification report
          */
         CLASSIFICATION_CREATE_REPORT, // ClassificationCreateReportType
@@ -3034,6 +3046,9 @@ public final class EventType {
     private ProtectPolicyScheduledType protectPolicyScheduledValue;
     private ProtectPolicyUpdatedType protectPolicyUpdatedValue;
     private ProtectReportViewType protectReportViewValue;
+    private ProtectTrustedCollaboratorsListCreatedType protectTrustedCollaboratorsListCreatedValue;
+    private ProtectTrustedCollaboratorsListDeletedType protectTrustedCollaboratorsListDeletedValue;
+    private ProtectTrustedCollaboratorsListModifiedType protectTrustedCollaboratorsListModifiedValue;
     private ClassificationCreateReportType classificationCreateReportValue;
     private ClassificationCreateReportFailType classificationCreateReportFailValue;
     private EmmCreateExceptionsReportType emmCreateExceptionsReportValue;
@@ -8446,6 +8461,57 @@ public final class EventType {
         EventType result = new EventType();
         result._tag = _tag;
         result.protectReportViewValue = protectReportViewValue;
+        return result;
+    }
+
+    /**
+     * The type of the event with description.
+     *
+     * @param protectTrustedCollaboratorsListCreatedValue  (protect) Created a
+     *     Dropbox Protect trusted collaborators list. Must not be {@code null}.
+     * @param _tag  Discriminating tag for this instance.
+     *
+     * @throws IllegalArgumentException  If any argument does not meet its
+     *     preconditions.
+     */
+    private EventType withTagAndProtectTrustedCollaboratorsListCreated(Tag _tag, ProtectTrustedCollaboratorsListCreatedType protectTrustedCollaboratorsListCreatedValue) {
+        EventType result = new EventType();
+        result._tag = _tag;
+        result.protectTrustedCollaboratorsListCreatedValue = protectTrustedCollaboratorsListCreatedValue;
+        return result;
+    }
+
+    /**
+     * The type of the event with description.
+     *
+     * @param protectTrustedCollaboratorsListDeletedValue  (protect) Deleted a
+     *     Dropbox Protect trusted collaborators list. Must not be {@code null}.
+     * @param _tag  Discriminating tag for this instance.
+     *
+     * @throws IllegalArgumentException  If any argument does not meet its
+     *     preconditions.
+     */
+    private EventType withTagAndProtectTrustedCollaboratorsListDeleted(Tag _tag, ProtectTrustedCollaboratorsListDeletedType protectTrustedCollaboratorsListDeletedValue) {
+        EventType result = new EventType();
+        result._tag = _tag;
+        result.protectTrustedCollaboratorsListDeletedValue = protectTrustedCollaboratorsListDeletedValue;
+        return result;
+    }
+
+    /**
+     * The type of the event with description.
+     *
+     * @param protectTrustedCollaboratorsListModifiedValue  (protect) Modified a
+     *     Dropbox Protect trusted collaborators list. Must not be {@code null}.
+     * @param _tag  Discriminating tag for this instance.
+     *
+     * @throws IllegalArgumentException  If any argument does not meet its
+     *     preconditions.
+     */
+    private EventType withTagAndProtectTrustedCollaboratorsListModified(Tag _tag, ProtectTrustedCollaboratorsListModifiedType protectTrustedCollaboratorsListModifiedValue) {
+        EventType result = new EventType();
+        result._tag = _tag;
+        result.protectTrustedCollaboratorsListModifiedValue = protectTrustedCollaboratorsListModifiedValue;
         return result;
     }
 
@@ -29373,6 +29439,163 @@ public final class EventType {
 
     /**
      * Returns {@code true} if this instance has the tag {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED}, {@code false} otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED}, {@code false}
+     *     otherwise.
+     */
+    public boolean isProtectTrustedCollaboratorsListCreated() {
+        return this._tag == Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED;
+    }
+
+    /**
+     * Returns an instance of {@code EventType} that has its tag set to {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED}.
+     *
+     * <p> (protect) Created a Dropbox Protect trusted collaborators list </p>
+     *
+     * @param value  value to assign to this instance.
+     *
+     * @return Instance of {@code EventType} with its tag set to {@link
+     *     Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED}.
+     *
+     * @throws IllegalArgumentException  if {@code value} is {@code null}.
+     */
+    public static EventType protectTrustedCollaboratorsListCreated(ProtectTrustedCollaboratorsListCreatedType value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value is null");
+        }
+        return new EventType().withTagAndProtectTrustedCollaboratorsListCreated(Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED, value);
+    }
+
+    /**
+     * (protect) Created a Dropbox Protect trusted collaborators list
+     *
+     * <p> This instance must be tagged as {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED}. </p>
+     *
+     * @return The {@link ProtectTrustedCollaboratorsListCreatedType} value
+     *     associated with this instance if {@link
+     *     #isProtectTrustedCollaboratorsListCreated} is {@code true}.
+     *
+     * @throws IllegalStateException  If {@link
+     *     #isProtectTrustedCollaboratorsListCreated} is {@code false}.
+     */
+    public ProtectTrustedCollaboratorsListCreatedType getProtectTrustedCollaboratorsListCreatedValue() {
+        if (this._tag != Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED) {
+            throw new IllegalStateException("Invalid tag: required Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED, but was Tag." + this._tag.name());
+        }
+        return protectTrustedCollaboratorsListCreatedValue;
+    }
+
+    /**
+     * Returns {@code true} if this instance has the tag {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED}, {@code false} otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED}, {@code false}
+     *     otherwise.
+     */
+    public boolean isProtectTrustedCollaboratorsListDeleted() {
+        return this._tag == Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED;
+    }
+
+    /**
+     * Returns an instance of {@code EventType} that has its tag set to {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED}.
+     *
+     * <p> (protect) Deleted a Dropbox Protect trusted collaborators list </p>
+     *
+     * @param value  value to assign to this instance.
+     *
+     * @return Instance of {@code EventType} with its tag set to {@link
+     *     Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED}.
+     *
+     * @throws IllegalArgumentException  if {@code value} is {@code null}.
+     */
+    public static EventType protectTrustedCollaboratorsListDeleted(ProtectTrustedCollaboratorsListDeletedType value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value is null");
+        }
+        return new EventType().withTagAndProtectTrustedCollaboratorsListDeleted(Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED, value);
+    }
+
+    /**
+     * (protect) Deleted a Dropbox Protect trusted collaborators list
+     *
+     * <p> This instance must be tagged as {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED}. </p>
+     *
+     * @return The {@link ProtectTrustedCollaboratorsListDeletedType} value
+     *     associated with this instance if {@link
+     *     #isProtectTrustedCollaboratorsListDeleted} is {@code true}.
+     *
+     * @throws IllegalStateException  If {@link
+     *     #isProtectTrustedCollaboratorsListDeleted} is {@code false}.
+     */
+    public ProtectTrustedCollaboratorsListDeletedType getProtectTrustedCollaboratorsListDeletedValue() {
+        if (this._tag != Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED) {
+            throw new IllegalStateException("Invalid tag: required Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED, but was Tag." + this._tag.name());
+        }
+        return protectTrustedCollaboratorsListDeletedValue;
+    }
+
+    /**
+     * Returns {@code true} if this instance has the tag {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED}, {@code false}
+     * otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED}, {@code false}
+     *     otherwise.
+     */
+    public boolean isProtectTrustedCollaboratorsListModified() {
+        return this._tag == Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED;
+    }
+
+    /**
+     * Returns an instance of {@code EventType} that has its tag set to {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED}.
+     *
+     * <p> (protect) Modified a Dropbox Protect trusted collaborators list </p>
+     *
+     * @param value  value to assign to this instance.
+     *
+     * @return Instance of {@code EventType} with its tag set to {@link
+     *     Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED}.
+     *
+     * @throws IllegalArgumentException  if {@code value} is {@code null}.
+     */
+    public static EventType protectTrustedCollaboratorsListModified(ProtectTrustedCollaboratorsListModifiedType value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value is null");
+        }
+        return new EventType().withTagAndProtectTrustedCollaboratorsListModified(Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED, value);
+    }
+
+    /**
+     * (protect) Modified a Dropbox Protect trusted collaborators list
+     *
+     * <p> This instance must be tagged as {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED}. </p>
+     *
+     * @return The {@link ProtectTrustedCollaboratorsListModifiedType} value
+     *     associated with this instance if {@link
+     *     #isProtectTrustedCollaboratorsListModified} is {@code true}.
+     *
+     * @throws IllegalStateException  If {@link
+     *     #isProtectTrustedCollaboratorsListModified} is {@code false}.
+     */
+    public ProtectTrustedCollaboratorsListModifiedType getProtectTrustedCollaboratorsListModifiedValue() {
+        if (this._tag != Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED) {
+            throw new IllegalStateException("Invalid tag: required Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED, but was Tag." + this._tag.name());
+        }
+        return protectTrustedCollaboratorsListModifiedValue;
+    }
+
+    /**
+     * Returns {@code true} if this instance has the tag {@link
      * Tag#CLASSIFICATION_CREATE_REPORT}, {@code false} otherwise.
      *
      * @return {@code true} if this instance is tagged as {@link
@@ -47477,6 +47700,9 @@ public final class EventType {
             this.protectPolicyScheduledValue,
             this.protectPolicyUpdatedValue,
             this.protectReportViewValue,
+            this.protectTrustedCollaboratorsListCreatedValue,
+            this.protectTrustedCollaboratorsListDeletedValue,
+            this.protectTrustedCollaboratorsListModifiedValue,
             this.classificationCreateReportValue,
             this.classificationCreateReportFailValue,
             this.emmCreateExceptionsReportValue,
@@ -48435,6 +48661,12 @@ public final class EventType {
                     return (this.protectPolicyUpdatedValue == other.protectPolicyUpdatedValue) || (this.protectPolicyUpdatedValue.equals(other.protectPolicyUpdatedValue));
                 case PROTECT_REPORT_VIEW:
                     return (this.protectReportViewValue == other.protectReportViewValue) || (this.protectReportViewValue.equals(other.protectReportViewValue));
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED:
+                    return (this.protectTrustedCollaboratorsListCreatedValue == other.protectTrustedCollaboratorsListCreatedValue) || (this.protectTrustedCollaboratorsListCreatedValue.equals(other.protectTrustedCollaboratorsListCreatedValue));
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED:
+                    return (this.protectTrustedCollaboratorsListDeletedValue == other.protectTrustedCollaboratorsListDeletedValue) || (this.protectTrustedCollaboratorsListDeletedValue.equals(other.protectTrustedCollaboratorsListDeletedValue));
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED:
+                    return (this.protectTrustedCollaboratorsListModifiedValue == other.protectTrustedCollaboratorsListModifiedValue) || (this.protectTrustedCollaboratorsListModifiedValue.equals(other.protectTrustedCollaboratorsListModifiedValue));
                 case CLASSIFICATION_CREATE_REPORT:
                     return (this.classificationCreateReportValue == other.classificationCreateReportValue) || (this.classificationCreateReportValue.equals(other.classificationCreateReportValue));
                 case CLASSIFICATION_CREATE_REPORT_FAIL:
@@ -51237,6 +51469,27 @@ public final class EventType {
                     g.writeStartObject();
                     writeTag("protect_report_view", g);
                     ProtectReportViewType.Serializer.INSTANCE.serialize(value.protectReportViewValue, g, true);
+                    g.writeEndObject();
+                    break;
+                }
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED: {
+                    g.writeStartObject();
+                    writeTag("protect_trusted_collaborators_list_created", g);
+                    ProtectTrustedCollaboratorsListCreatedType.Serializer.INSTANCE.serialize(value.protectTrustedCollaboratorsListCreatedValue, g, true);
+                    g.writeEndObject();
+                    break;
+                }
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED: {
+                    g.writeStartObject();
+                    writeTag("protect_trusted_collaborators_list_deleted", g);
+                    ProtectTrustedCollaboratorsListDeletedType.Serializer.INSTANCE.serialize(value.protectTrustedCollaboratorsListDeletedValue, g, true);
+                    g.writeEndObject();
+                    break;
+                }
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED: {
+                    g.writeStartObject();
+                    writeTag("protect_trusted_collaborators_list_modified", g);
+                    ProtectTrustedCollaboratorsListModifiedType.Serializer.INSTANCE.serialize(value.protectTrustedCollaboratorsListModifiedValue, g, true);
                     g.writeEndObject();
                     break;
                 }
@@ -55179,6 +55432,21 @@ public final class EventType {
                 ProtectReportViewType fieldValue = null;
                 fieldValue = ProtectReportViewType.Serializer.INSTANCE.deserialize(p, true);
                 value = EventType.protectReportView(fieldValue);
+            }
+            else if ("protect_trusted_collaborators_list_created".equals(tag)) {
+                ProtectTrustedCollaboratorsListCreatedType fieldValue = null;
+                fieldValue = ProtectTrustedCollaboratorsListCreatedType.Serializer.INSTANCE.deserialize(p, true);
+                value = EventType.protectTrustedCollaboratorsListCreated(fieldValue);
+            }
+            else if ("protect_trusted_collaborators_list_deleted".equals(tag)) {
+                ProtectTrustedCollaboratorsListDeletedType fieldValue = null;
+                fieldValue = ProtectTrustedCollaboratorsListDeletedType.Serializer.INSTANCE.deserialize(p, true);
+                value = EventType.protectTrustedCollaboratorsListDeleted(fieldValue);
+            }
+            else if ("protect_trusted_collaborators_list_modified".equals(tag)) {
+                ProtectTrustedCollaboratorsListModifiedType fieldValue = null;
+                fieldValue = ProtectTrustedCollaboratorsListModifiedType.Serializer.INSTANCE.deserialize(p, true);
+                value = EventType.protectTrustedCollaboratorsListModified(fieldValue);
             }
             else if ("classification_create_report".equals(tag)) {
                 ClassificationCreateReportType fieldValue = null;

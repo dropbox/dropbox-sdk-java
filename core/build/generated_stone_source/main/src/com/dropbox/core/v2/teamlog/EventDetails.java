@@ -331,6 +331,9 @@ public final class EventDetails {
         PROTECT_POLICY_SCHEDULED_DETAILS, // ProtectPolicyScheduledDetails
         PROTECT_POLICY_UPDATED_DETAILS, // ProtectPolicyUpdatedDetails
         PROTECT_REPORT_VIEW_DETAILS, // ProtectReportViewDetails
+        PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS, // ProtectTrustedCollaboratorsListCreatedDetails
+        PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS, // ProtectTrustedCollaboratorsListDeletedDetails
+        PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS, // ProtectTrustedCollaboratorsListModifiedDetails
         CLASSIFICATION_CREATE_REPORT_DETAILS, // ClassificationCreateReportDetails
         CLASSIFICATION_CREATE_REPORT_FAIL_DETAILS, // ClassificationCreateReportFailDetails
         EMM_CREATE_EXCEPTIONS_REPORT_DETAILS, // EmmCreateExceptionsReportDetails
@@ -1001,6 +1004,9 @@ public final class EventDetails {
     private ProtectPolicyScheduledDetails protectPolicyScheduledDetailsValue;
     private ProtectPolicyUpdatedDetails protectPolicyUpdatedDetailsValue;
     private ProtectReportViewDetails protectReportViewDetailsValue;
+    private ProtectTrustedCollaboratorsListCreatedDetails protectTrustedCollaboratorsListCreatedDetailsValue;
+    private ProtectTrustedCollaboratorsListDeletedDetails protectTrustedCollaboratorsListDeletedDetailsValue;
+    private ProtectTrustedCollaboratorsListModifiedDetails protectTrustedCollaboratorsListModifiedDetailsValue;
     private ClassificationCreateReportDetails classificationCreateReportDetailsValue;
     private ClassificationCreateReportFailDetails classificationCreateReportFailDetailsValue;
     private EmmCreateExceptionsReportDetails emmCreateExceptionsReportDetailsValue;
@@ -6178,6 +6184,57 @@ public final class EventDetails {
         EventDetails result = new EventDetails();
         result._tag = _tag;
         result.protectReportViewDetailsValue = protectReportViewDetailsValue;
+        return result;
+    }
+
+    /**
+     * Additional fields depending on the event type.
+     *
+     * @param protectTrustedCollaboratorsListCreatedDetailsValue  Must not be
+     *     {@code null}.
+     * @param _tag  Discriminating tag for this instance.
+     *
+     * @throws IllegalArgumentException  If any argument does not meet its
+     *     preconditions.
+     */
+    private EventDetails withTagAndProtectTrustedCollaboratorsListCreatedDetails(Tag _tag, ProtectTrustedCollaboratorsListCreatedDetails protectTrustedCollaboratorsListCreatedDetailsValue) {
+        EventDetails result = new EventDetails();
+        result._tag = _tag;
+        result.protectTrustedCollaboratorsListCreatedDetailsValue = protectTrustedCollaboratorsListCreatedDetailsValue;
+        return result;
+    }
+
+    /**
+     * Additional fields depending on the event type.
+     *
+     * @param protectTrustedCollaboratorsListDeletedDetailsValue  Must not be
+     *     {@code null}.
+     * @param _tag  Discriminating tag for this instance.
+     *
+     * @throws IllegalArgumentException  If any argument does not meet its
+     *     preconditions.
+     */
+    private EventDetails withTagAndProtectTrustedCollaboratorsListDeletedDetails(Tag _tag, ProtectTrustedCollaboratorsListDeletedDetails protectTrustedCollaboratorsListDeletedDetailsValue) {
+        EventDetails result = new EventDetails();
+        result._tag = _tag;
+        result.protectTrustedCollaboratorsListDeletedDetailsValue = protectTrustedCollaboratorsListDeletedDetailsValue;
+        return result;
+    }
+
+    /**
+     * Additional fields depending on the event type.
+     *
+     * @param protectTrustedCollaboratorsListModifiedDetailsValue  Must not be
+     *     {@code null}.
+     * @param _tag  Discriminating tag for this instance.
+     *
+     * @throws IllegalArgumentException  If any argument does not meet its
+     *     preconditions.
+     */
+    private EventDetails withTagAndProtectTrustedCollaboratorsListModifiedDetails(Tag _tag, ProtectTrustedCollaboratorsListModifiedDetails protectTrustedCollaboratorsListModifiedDetailsValue) {
+        EventDetails result = new EventDetails();
+        result._tag = _tag;
+        result.protectTrustedCollaboratorsListModifiedDetailsValue = protectTrustedCollaboratorsListModifiedDetailsValue;
         return result;
     }
 
@@ -26382,6 +26439,159 @@ public final class EventDetails {
 
     /**
      * Returns {@code true} if this instance has the tag {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS}, {@code false}
+     * otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS}, {@code
+     *     false} otherwise.
+     */
+    public boolean isProtectTrustedCollaboratorsListCreatedDetails() {
+        return this._tag == Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS;
+    }
+
+    /**
+     * Returns an instance of {@code EventDetails} that has its tag set to
+     * {@link Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS}.
+     *
+     * <p> None </p>
+     *
+     * @param value  value to assign to this instance.
+     *
+     * @return Instance of {@code EventDetails} with its tag set to {@link
+     *     Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS}.
+     *
+     * @throws IllegalArgumentException  if {@code value} is {@code null}.
+     */
+    public static EventDetails protectTrustedCollaboratorsListCreatedDetails(ProtectTrustedCollaboratorsListCreatedDetails value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value is null");
+        }
+        return new EventDetails().withTagAndProtectTrustedCollaboratorsListCreatedDetails(Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS, value);
+    }
+
+    /**
+     * This instance must be tagged as {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS}.
+     *
+     * @return The {@link ProtectTrustedCollaboratorsListCreatedDetails} value
+     *     associated with this instance if {@link
+     *     #isProtectTrustedCollaboratorsListCreatedDetails} is {@code true}.
+     *
+     * @throws IllegalStateException  If {@link
+     *     #isProtectTrustedCollaboratorsListCreatedDetails} is {@code false}.
+     */
+    public ProtectTrustedCollaboratorsListCreatedDetails getProtectTrustedCollaboratorsListCreatedDetailsValue() {
+        if (this._tag != Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS) {
+            throw new IllegalStateException("Invalid tag: required Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS, but was Tag." + this._tag.name());
+        }
+        return protectTrustedCollaboratorsListCreatedDetailsValue;
+    }
+
+    /**
+     * Returns {@code true} if this instance has the tag {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS}, {@code false}
+     * otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS}, {@code
+     *     false} otherwise.
+     */
+    public boolean isProtectTrustedCollaboratorsListDeletedDetails() {
+        return this._tag == Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS;
+    }
+
+    /**
+     * Returns an instance of {@code EventDetails} that has its tag set to
+     * {@link Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS}.
+     *
+     * <p> None </p>
+     *
+     * @param value  value to assign to this instance.
+     *
+     * @return Instance of {@code EventDetails} with its tag set to {@link
+     *     Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS}.
+     *
+     * @throws IllegalArgumentException  if {@code value} is {@code null}.
+     */
+    public static EventDetails protectTrustedCollaboratorsListDeletedDetails(ProtectTrustedCollaboratorsListDeletedDetails value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value is null");
+        }
+        return new EventDetails().withTagAndProtectTrustedCollaboratorsListDeletedDetails(Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS, value);
+    }
+
+    /**
+     * This instance must be tagged as {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS}.
+     *
+     * @return The {@link ProtectTrustedCollaboratorsListDeletedDetails} value
+     *     associated with this instance if {@link
+     *     #isProtectTrustedCollaboratorsListDeletedDetails} is {@code true}.
+     *
+     * @throws IllegalStateException  If {@link
+     *     #isProtectTrustedCollaboratorsListDeletedDetails} is {@code false}.
+     */
+    public ProtectTrustedCollaboratorsListDeletedDetails getProtectTrustedCollaboratorsListDeletedDetailsValue() {
+        if (this._tag != Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS) {
+            throw new IllegalStateException("Invalid tag: required Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS, but was Tag." + this._tag.name());
+        }
+        return protectTrustedCollaboratorsListDeletedDetailsValue;
+    }
+
+    /**
+     * Returns {@code true} if this instance has the tag {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS}, {@code false}
+     * otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS}, {@code
+     *     false} otherwise.
+     */
+    public boolean isProtectTrustedCollaboratorsListModifiedDetails() {
+        return this._tag == Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS;
+    }
+
+    /**
+     * Returns an instance of {@code EventDetails} that has its tag set to
+     * {@link Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS}.
+     *
+     * <p> None </p>
+     *
+     * @param value  value to assign to this instance.
+     *
+     * @return Instance of {@code EventDetails} with its tag set to {@link
+     *     Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS}.
+     *
+     * @throws IllegalArgumentException  if {@code value} is {@code null}.
+     */
+    public static EventDetails protectTrustedCollaboratorsListModifiedDetails(ProtectTrustedCollaboratorsListModifiedDetails value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value is null");
+        }
+        return new EventDetails().withTagAndProtectTrustedCollaboratorsListModifiedDetails(Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS, value);
+    }
+
+    /**
+     * This instance must be tagged as {@link
+     * Tag#PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS}.
+     *
+     * @return The {@link ProtectTrustedCollaboratorsListModifiedDetails} value
+     *     associated with this instance if {@link
+     *     #isProtectTrustedCollaboratorsListModifiedDetails} is {@code true}.
+     *
+     * @throws IllegalStateException  If {@link
+     *     #isProtectTrustedCollaboratorsListModifiedDetails} is {@code false}.
+     */
+    public ProtectTrustedCollaboratorsListModifiedDetails getProtectTrustedCollaboratorsListModifiedDetailsValue() {
+        if (this._tag != Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS) {
+            throw new IllegalStateException("Invalid tag: required Tag.PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS, but was Tag." + this._tag.name());
+        }
+        return protectTrustedCollaboratorsListModifiedDetailsValue;
+    }
+
+    /**
+     * Returns {@code true} if this instance has the tag {@link
      * Tag#CLASSIFICATION_CREATE_REPORT_DETAILS}, {@code false} otherwise.
      *
      * @return {@code true} if this instance is tagged as {@link
@@ -43928,6 +44138,9 @@ public final class EventDetails {
             this.protectPolicyScheduledDetailsValue,
             this.protectPolicyUpdatedDetailsValue,
             this.protectReportViewDetailsValue,
+            this.protectTrustedCollaboratorsListCreatedDetailsValue,
+            this.protectTrustedCollaboratorsListDeletedDetailsValue,
+            this.protectTrustedCollaboratorsListModifiedDetailsValue,
             this.classificationCreateReportDetailsValue,
             this.classificationCreateReportFailDetailsValue,
             this.emmCreateExceptionsReportDetailsValue,
@@ -44887,6 +45100,12 @@ public final class EventDetails {
                     return (this.protectPolicyUpdatedDetailsValue == other.protectPolicyUpdatedDetailsValue) || (this.protectPolicyUpdatedDetailsValue.equals(other.protectPolicyUpdatedDetailsValue));
                 case PROTECT_REPORT_VIEW_DETAILS:
                     return (this.protectReportViewDetailsValue == other.protectReportViewDetailsValue) || (this.protectReportViewDetailsValue.equals(other.protectReportViewDetailsValue));
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS:
+                    return (this.protectTrustedCollaboratorsListCreatedDetailsValue == other.protectTrustedCollaboratorsListCreatedDetailsValue) || (this.protectTrustedCollaboratorsListCreatedDetailsValue.equals(other.protectTrustedCollaboratorsListCreatedDetailsValue));
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS:
+                    return (this.protectTrustedCollaboratorsListDeletedDetailsValue == other.protectTrustedCollaboratorsListDeletedDetailsValue) || (this.protectTrustedCollaboratorsListDeletedDetailsValue.equals(other.protectTrustedCollaboratorsListDeletedDetailsValue));
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS:
+                    return (this.protectTrustedCollaboratorsListModifiedDetailsValue == other.protectTrustedCollaboratorsListModifiedDetailsValue) || (this.protectTrustedCollaboratorsListModifiedDetailsValue.equals(other.protectTrustedCollaboratorsListModifiedDetailsValue));
                 case CLASSIFICATION_CREATE_REPORT_DETAILS:
                     return (this.classificationCreateReportDetailsValue == other.classificationCreateReportDetailsValue) || (this.classificationCreateReportDetailsValue.equals(other.classificationCreateReportDetailsValue));
                 case CLASSIFICATION_CREATE_REPORT_FAIL_DETAILS:
@@ -47691,6 +47910,27 @@ public final class EventDetails {
                     g.writeStartObject();
                     writeTag("protect_report_view_details", g);
                     ProtectReportViewDetails.Serializer.INSTANCE.serialize(value.protectReportViewDetailsValue, g, true);
+                    g.writeEndObject();
+                    break;
+                }
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS: {
+                    g.writeStartObject();
+                    writeTag("protect_trusted_collaborators_list_created_details", g);
+                    ProtectTrustedCollaboratorsListCreatedDetails.Serializer.INSTANCE.serialize(value.protectTrustedCollaboratorsListCreatedDetailsValue, g, true);
+                    g.writeEndObject();
+                    break;
+                }
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS: {
+                    g.writeStartObject();
+                    writeTag("protect_trusted_collaborators_list_deleted_details", g);
+                    ProtectTrustedCollaboratorsListDeletedDetails.Serializer.INSTANCE.serialize(value.protectTrustedCollaboratorsListDeletedDetailsValue, g, true);
+                    g.writeEndObject();
+                    break;
+                }
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS: {
+                    g.writeStartObject();
+                    writeTag("protect_trusted_collaborators_list_modified_details", g);
+                    ProtectTrustedCollaboratorsListModifiedDetails.Serializer.INSTANCE.serialize(value.protectTrustedCollaboratorsListModifiedDetailsValue, g, true);
                     g.writeEndObject();
                     break;
                 }
@@ -51640,6 +51880,21 @@ public final class EventDetails {
                 ProtectReportViewDetails fieldValue = null;
                 fieldValue = ProtectReportViewDetails.Serializer.INSTANCE.deserialize(p, true);
                 value = EventDetails.protectReportViewDetails(fieldValue);
+            }
+            else if ("protect_trusted_collaborators_list_created_details".equals(tag)) {
+                ProtectTrustedCollaboratorsListCreatedDetails fieldValue = null;
+                fieldValue = ProtectTrustedCollaboratorsListCreatedDetails.Serializer.INSTANCE.deserialize(p, true);
+                value = EventDetails.protectTrustedCollaboratorsListCreatedDetails(fieldValue);
+            }
+            else if ("protect_trusted_collaborators_list_deleted_details".equals(tag)) {
+                ProtectTrustedCollaboratorsListDeletedDetails fieldValue = null;
+                fieldValue = ProtectTrustedCollaboratorsListDeletedDetails.Serializer.INSTANCE.deserialize(p, true);
+                value = EventDetails.protectTrustedCollaboratorsListDeletedDetails(fieldValue);
+            }
+            else if ("protect_trusted_collaborators_list_modified_details".equals(tag)) {
+                ProtectTrustedCollaboratorsListModifiedDetails fieldValue = null;
+                fieldValue = ProtectTrustedCollaboratorsListModifiedDetails.Serializer.INSTANCE.deserialize(p, true);
+                value = EventDetails.protectTrustedCollaboratorsListModifiedDetails(fieldValue);
             }
             else if ("classification_create_report_details".equals(tag)) {
                 ClassificationCreateReportDetails fieldValue = null;
