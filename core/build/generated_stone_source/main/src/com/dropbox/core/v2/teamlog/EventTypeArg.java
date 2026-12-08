@@ -1222,6 +1222,18 @@ public enum EventTypeArg {
      */
     PROTECT_REPORT_VIEW,
     /**
+     * (protect) Created a Dropbox Protect trusted collaborators list
+     */
+    PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED,
+    /**
+     * (protect) Deleted a Dropbox Protect trusted collaborators list
+     */
+    PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED,
+    /**
+     * (protect) Modified a Dropbox Protect trusted collaborators list
+     */
+    PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED,
+    /**
      * (reports) Created Classification report
      */
     CLASSIFICATION_CREATE_REPORT,
@@ -3882,6 +3894,18 @@ public enum EventTypeArg {
                     g.writeString("protect_report_view");
                     break;
                 }
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED: {
+                    g.writeString("protect_trusted_collaborators_list_created");
+                    break;
+                }
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED: {
+                    g.writeString("protect_trusted_collaborators_list_deleted");
+                    break;
+                }
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED: {
+                    g.writeString("protect_trusted_collaborators_list_modified");
+                    break;
+                }
                 case CLASSIFICATION_CREATE_REPORT: {
                     g.writeString("classification_create_report");
                     break;
@@ -6185,6 +6209,15 @@ public enum EventTypeArg {
             }
             else if ("protect_report_view".equals(tag)) {
                 value = EventTypeArg.PROTECT_REPORT_VIEW;
+            }
+            else if ("protect_trusted_collaborators_list_created".equals(tag)) {
+                value = EventTypeArg.PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED;
+            }
+            else if ("protect_trusted_collaborators_list_deleted".equals(tag)) {
+                value = EventTypeArg.PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED;
+            }
+            else if ("protect_trusted_collaborators_list_modified".equals(tag)) {
+                value = EventTypeArg.PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED;
             }
             else if ("classification_create_report".equals(tag)) {
                 value = EventTypeArg.CLASSIFICATION_CREATE_REPORT;

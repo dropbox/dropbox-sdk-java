@@ -21972,6 +21972,9 @@ public final class com/dropbox/core/v2/teamlog/EventDetails {
 	public fun getProtectPolicyScheduledDetailsValue ()Lcom/dropbox/core/v2/teamlog/ProtectPolicyScheduledDetails;
 	public fun getProtectPolicyUpdatedDetailsValue ()Lcom/dropbox/core/v2/teamlog/ProtectPolicyUpdatedDetails;
 	public fun getProtectReportViewDetailsValue ()Lcom/dropbox/core/v2/teamlog/ProtectReportViewDetails;
+	public fun getProtectTrustedCollaboratorsListCreatedDetailsValue ()Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListCreatedDetails;
+	public fun getProtectTrustedCollaboratorsListDeletedDetailsValue ()Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListDeletedDetails;
+	public fun getProtectTrustedCollaboratorsListModifiedDetailsValue ()Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails;
 	public fun getRansomwareAlertCreateReportDetailsValue ()Lcom/dropbox/core/v2/teamlog/RansomwareAlertCreateReportDetails;
 	public fun getRansomwareAlertCreateReportFailedDetailsValue ()Lcom/dropbox/core/v2/teamlog/RansomwareAlertCreateReportFailedDetails;
 	public fun getRansomwareRestoreProcessCompletedDetailsValue ()Lcom/dropbox/core/v2/teamlog/RansomwareRestoreProcessCompletedDetails;
@@ -22654,6 +22657,9 @@ public final class com/dropbox/core/v2/teamlog/EventDetails {
 	public fun isProtectPolicyScheduledDetails ()Z
 	public fun isProtectPolicyUpdatedDetails ()Z
 	public fun isProtectReportViewDetails ()Z
+	public fun isProtectTrustedCollaboratorsListCreatedDetails ()Z
+	public fun isProtectTrustedCollaboratorsListDeletedDetails ()Z
+	public fun isProtectTrustedCollaboratorsListModifiedDetails ()Z
 	public fun isRansomwareAlertCreateReportDetails ()Z
 	public fun isRansomwareAlertCreateReportFailedDetails ()Z
 	public fun isRansomwareRestoreProcessCompletedDetails ()Z
@@ -23067,6 +23073,9 @@ public final class com/dropbox/core/v2/teamlog/EventDetails {
 	public static fun protectPolicyScheduledDetails (Lcom/dropbox/core/v2/teamlog/ProtectPolicyScheduledDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun protectPolicyUpdatedDetails (Lcom/dropbox/core/v2/teamlog/ProtectPolicyUpdatedDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun protectReportViewDetails (Lcom/dropbox/core/v2/teamlog/ProtectReportViewDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
+	public static fun protectTrustedCollaboratorsListCreatedDetails (Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListCreatedDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
+	public static fun protectTrustedCollaboratorsListDeletedDetails (Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListDeletedDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
+	public static fun protectTrustedCollaboratorsListModifiedDetails (Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun ransomwareAlertCreateReportDetails (Lcom/dropbox/core/v2/teamlog/RansomwareAlertCreateReportDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun ransomwareAlertCreateReportFailedDetails (Lcom/dropbox/core/v2/teamlog/RansomwareAlertCreateReportFailedDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun ransomwareRestoreProcessCompletedDetails (Lcom/dropbox/core/v2/teamlog/RansomwareRestoreProcessCompletedDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
@@ -23719,6 +23728,9 @@ public final class com/dropbox/core/v2/teamlog/EventDetails$Tag : java/lang/Enum
 	public static final field PROTECT_POLICY_SCHEDULED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field PROTECT_POLICY_UPDATED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field PROTECT_REPORT_VIEW_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
+	public static final field PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
+	public static final field PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
+	public static final field PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field RANSOMWARE_ALERT_CREATE_REPORT_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field RANSOMWARE_ALERT_CREATE_REPORT_FAILED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field RANSOMWARE_RESTORE_PROCESS_COMPLETED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
@@ -24567,6 +24579,9 @@ public final class com/dropbox/core/v2/teamlog/EventType {
 	public fun getProtectPolicyScheduledValue ()Lcom/dropbox/core/v2/teamlog/ProtectPolicyScheduledType;
 	public fun getProtectPolicyUpdatedValue ()Lcom/dropbox/core/v2/teamlog/ProtectPolicyUpdatedType;
 	public fun getProtectReportViewValue ()Lcom/dropbox/core/v2/teamlog/ProtectReportViewType;
+	public fun getProtectTrustedCollaboratorsListCreatedValue ()Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListCreatedType;
+	public fun getProtectTrustedCollaboratorsListDeletedValue ()Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListDeletedType;
+	public fun getProtectTrustedCollaboratorsListModifiedValue ()Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedType;
 	public fun getRansomwareAlertCreateReportFailedValue ()Lcom/dropbox/core/v2/teamlog/RansomwareAlertCreateReportFailedType;
 	public fun getRansomwareAlertCreateReportValue ()Lcom/dropbox/core/v2/teamlog/RansomwareAlertCreateReportType;
 	public fun getRansomwareRestoreProcessCompletedValue ()Lcom/dropbox/core/v2/teamlog/RansomwareRestoreProcessCompletedType;
@@ -25248,6 +25263,9 @@ public final class com/dropbox/core/v2/teamlog/EventType {
 	public fun isProtectPolicyScheduled ()Z
 	public fun isProtectPolicyUpdated ()Z
 	public fun isProtectReportView ()Z
+	public fun isProtectTrustedCollaboratorsListCreated ()Z
+	public fun isProtectTrustedCollaboratorsListDeleted ()Z
+	public fun isProtectTrustedCollaboratorsListModified ()Z
 	public fun isRansomwareAlertCreateReport ()Z
 	public fun isRansomwareAlertCreateReportFailed ()Z
 	public fun isRansomwareRestoreProcessCompleted ()Z
@@ -25660,6 +25678,9 @@ public final class com/dropbox/core/v2/teamlog/EventType {
 	public static fun protectPolicyScheduled (Lcom/dropbox/core/v2/teamlog/ProtectPolicyScheduledType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun protectPolicyUpdated (Lcom/dropbox/core/v2/teamlog/ProtectPolicyUpdatedType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun protectReportView (Lcom/dropbox/core/v2/teamlog/ProtectReportViewType;)Lcom/dropbox/core/v2/teamlog/EventType;
+	public static fun protectTrustedCollaboratorsListCreated (Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListCreatedType;)Lcom/dropbox/core/v2/teamlog/EventType;
+	public static fun protectTrustedCollaboratorsListDeleted (Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListDeletedType;)Lcom/dropbox/core/v2/teamlog/EventType;
+	public static fun protectTrustedCollaboratorsListModified (Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun ransomwareAlertCreateReport (Lcom/dropbox/core/v2/teamlog/RansomwareAlertCreateReportType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun ransomwareAlertCreateReportFailed (Lcom/dropbox/core/v2/teamlog/RansomwareAlertCreateReportFailedType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun ransomwareRestoreProcessCompleted (Lcom/dropbox/core/v2/teamlog/RansomwareRestoreProcessCompletedType;)Lcom/dropbox/core/v2/teamlog/EventType;
@@ -26311,6 +26332,9 @@ public final class com/dropbox/core/v2/teamlog/EventType$Tag : java/lang/Enum {
 	public static final field PROTECT_POLICY_SCHEDULED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field PROTECT_POLICY_UPDATED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field PROTECT_REPORT_VIEW Lcom/dropbox/core/v2/teamlog/EventType$Tag;
+	public static final field PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
+	public static final field PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
+	public static final field PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field RANSOMWARE_ALERT_CREATE_REPORT Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field RANSOMWARE_ALERT_CREATE_REPORT_FAILED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field RANSOMWARE_RESTORE_PROCESS_COMPLETED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
@@ -26961,6 +26985,9 @@ public final class com/dropbox/core/v2/teamlog/EventTypeArg : java/lang/Enum {
 	public static final field PROTECT_POLICY_SCHEDULED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field PROTECT_POLICY_UPDATED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field PROTECT_REPORT_VIEW Lcom/dropbox/core/v2/teamlog/EventTypeArg;
+	public static final field PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
+	public static final field PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
+	public static final field PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field RANSOMWARE_ALERT_CREATE_REPORT Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field RANSOMWARE_ALERT_CREATE_REPORT_FAILED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field RANSOMWARE_RESTORE_PROCESS_COMPLETED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
@@ -34249,6 +34276,151 @@ public class com/dropbox/core/v2/teamlog/ProtectReportViewDetails$Builder {
 }
 
 public class com/dropbox/core/v2/teamlog/ProtectReportViewType {
+	protected final field description Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDescription ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun toStringMultiline ()Ljava/lang/String;
+}
+
+public class com/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListCreatedDetails {
+	protected final field appsAdded Ljava/util/List;
+	protected final field domainsAdded Ljava/util/List;
+	protected final field emailsAdded Ljava/util/List;
+	protected final field name Ljava/lang/String;
+	protected final field trustedCollaboratorsListId Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAppsAdded ()Ljava/util/List;
+	public fun getDomainsAdded ()Ljava/util/List;
+	public fun getEmailsAdded ()Ljava/util/List;
+	public fun getName ()Ljava/lang/String;
+	public fun getTrustedCollaboratorsListId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun newBuilder (Ljava/lang/String;Ljava/lang/String;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListCreatedDetails$Builder;
+	public fun toString ()Ljava/lang/String;
+	public fun toStringMultiline ()Ljava/lang/String;
+}
+
+public class com/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListCreatedDetails$Builder {
+	protected field appsAdded Ljava/util/List;
+	protected field domainsAdded Ljava/util/List;
+	protected field emailsAdded Ljava/util/List;
+	protected final field name Ljava/lang/String;
+	protected final field trustedCollaboratorsListId Ljava/lang/String;
+	protected fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun build ()Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListCreatedDetails;
+	public fun withAppsAdded (Ljava/util/List;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListCreatedDetails$Builder;
+	public fun withDomainsAdded (Ljava/util/List;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListCreatedDetails$Builder;
+	public fun withEmailsAdded (Ljava/util/List;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListCreatedDetails$Builder;
+}
+
+public class com/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListCreatedType {
+	protected final field description Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDescription ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun toStringMultiline ()Ljava/lang/String;
+}
+
+public class com/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListDeletedDetails {
+	protected final field appsRemoved Ljava/util/List;
+	protected final field domainsRemoved Ljava/util/List;
+	protected final field emailsRemoved Ljava/util/List;
+	protected final field name Ljava/lang/String;
+	protected final field trustedCollaboratorsListId Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAppsRemoved ()Ljava/util/List;
+	public fun getDomainsRemoved ()Ljava/util/List;
+	public fun getEmailsRemoved ()Ljava/util/List;
+	public fun getName ()Ljava/lang/String;
+	public fun getTrustedCollaboratorsListId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun newBuilder (Ljava/lang/String;Ljava/lang/String;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListDeletedDetails$Builder;
+	public fun toString ()Ljava/lang/String;
+	public fun toStringMultiline ()Ljava/lang/String;
+}
+
+public class com/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListDeletedDetails$Builder {
+	protected field appsRemoved Ljava/util/List;
+	protected field domainsRemoved Ljava/util/List;
+	protected field emailsRemoved Ljava/util/List;
+	protected final field name Ljava/lang/String;
+	protected final field trustedCollaboratorsListId Ljava/lang/String;
+	protected fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun build ()Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListDeletedDetails;
+	public fun withAppsRemoved (Ljava/util/List;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListDeletedDetails$Builder;
+	public fun withDomainsRemoved (Ljava/util/List;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListDeletedDetails$Builder;
+	public fun withEmailsRemoved (Ljava/util/List;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListDeletedDetails$Builder;
+}
+
+public class com/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListDeletedType {
+	protected final field description Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDescription ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun toStringMultiline ()Ljava/lang/String;
+}
+
+public class com/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails {
+	protected final field appsAdded Ljava/util/List;
+	protected final field appsRemoved Ljava/util/List;
+	protected final field domainsAdded Ljava/util/List;
+	protected final field domainsRemoved Ljava/util/List;
+	protected final field emailsAdded Ljava/util/List;
+	protected final field emailsRemoved Ljava/util/List;
+	protected final field name Ljava/lang/String;
+	protected final field previousName Ljava/lang/String;
+	protected final field trustedCollaboratorsListId Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAppsAdded ()Ljava/util/List;
+	public fun getAppsRemoved ()Ljava/util/List;
+	public fun getDomainsAdded ()Ljava/util/List;
+	public fun getDomainsRemoved ()Ljava/util/List;
+	public fun getEmailsAdded ()Ljava/util/List;
+	public fun getEmailsRemoved ()Ljava/util/List;
+	public fun getName ()Ljava/lang/String;
+	public fun getPreviousName ()Ljava/lang/String;
+	public fun getTrustedCollaboratorsListId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun newBuilder (Ljava/lang/String;Ljava/lang/String;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails$Builder;
+	public fun toString ()Ljava/lang/String;
+	public fun toStringMultiline ()Ljava/lang/String;
+}
+
+public class com/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails$Builder {
+	protected field appsAdded Ljava/util/List;
+	protected field appsRemoved Ljava/util/List;
+	protected field domainsAdded Ljava/util/List;
+	protected field domainsRemoved Ljava/util/List;
+	protected field emailsAdded Ljava/util/List;
+	protected field emailsRemoved Ljava/util/List;
+	protected final field name Ljava/lang/String;
+	protected field previousName Ljava/lang/String;
+	protected final field trustedCollaboratorsListId Ljava/lang/String;
+	protected fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public fun build ()Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails;
+	public fun withAppsAdded (Ljava/util/List;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails$Builder;
+	public fun withAppsRemoved (Ljava/util/List;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails$Builder;
+	public fun withDomainsAdded (Ljava/util/List;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails$Builder;
+	public fun withDomainsRemoved (Ljava/util/List;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails$Builder;
+	public fun withEmailsAdded (Ljava/util/List;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails$Builder;
+	public fun withEmailsRemoved (Ljava/util/List;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails$Builder;
+	public fun withPreviousName (Ljava/lang/String;)Lcom/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedDetails$Builder;
+}
+
+public class com/dropbox/core/v2/teamlog/ProtectTrustedCollaboratorsListModifiedType {
 	protected final field description Ljava/lang/String;
 	public fun <init> (Ljava/lang/String;)V
 	public fun equals (Ljava/lang/Object;)Z
