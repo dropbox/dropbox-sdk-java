@@ -510,6 +510,7 @@ public final class EventDetails {
         SSO_REMOVE_CERT_DETAILS, // SsoRemoveCertDetails
         SSO_REMOVE_LOGIN_URL_DETAILS, // SsoRemoveLoginUrlDetails
         SSO_REMOVE_LOGOUT_URL_DETAILS, // SsoRemoveLogoutUrlDetails
+        FREEZE_TEAM_FOLDER_DETAILS, // FreezeTeamFolderDetails
         RETRIEVE_FROZEN_FILE_DETAILS, // RetrieveFrozenFileDetails
         TEAM_FOLDER_CHANGE_STATUS_DETAILS, // TeamFolderChangeStatusDetails
         TEAM_FOLDER_CREATE_DETAILS, // TeamFolderCreateDetails
@@ -1183,6 +1184,7 @@ public final class EventDetails {
     private SsoRemoveCertDetails ssoRemoveCertDetailsValue;
     private SsoRemoveLoginUrlDetails ssoRemoveLoginUrlDetailsValue;
     private SsoRemoveLogoutUrlDetails ssoRemoveLogoutUrlDetailsValue;
+    private FreezeTeamFolderDetails freezeTeamFolderDetailsValue;
     private RetrieveFrozenFileDetails retrieveFrozenFileDetailsValue;
     private TeamFolderChangeStatusDetails teamFolderChangeStatusDetailsValue;
     private TeamFolderCreateDetails teamFolderCreateDetailsValue;
@@ -9108,6 +9110,22 @@ public final class EventDetails {
         EventDetails result = new EventDetails();
         result._tag = _tag;
         result.ssoRemoveLogoutUrlDetailsValue = ssoRemoveLogoutUrlDetailsValue;
+        return result;
+    }
+
+    /**
+     * Additional fields depending on the event type.
+     *
+     * @param freezeTeamFolderDetailsValue  Must not be {@code null}.
+     * @param _tag  Discriminating tag for this instance.
+     *
+     * @throws IllegalArgumentException  If any argument does not meet its
+     *     preconditions.
+     */
+    private EventDetails withTagAndFreezeTeamFolderDetails(Tag _tag, FreezeTeamFolderDetails freezeTeamFolderDetailsValue) {
+        EventDetails result = new EventDetails();
+        result._tag = _tag;
+        result.freezeTeamFolderDetailsValue = freezeTeamFolderDetailsValue;
         return result;
     }
 
@@ -35205,6 +35223,53 @@ public final class EventDetails {
 
     /**
      * Returns {@code true} if this instance has the tag {@link
+     * Tag#FREEZE_TEAM_FOLDER_DETAILS}, {@code false} otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#FREEZE_TEAM_FOLDER_DETAILS}, {@code false} otherwise.
+     */
+    public boolean isFreezeTeamFolderDetails() {
+        return this._tag == Tag.FREEZE_TEAM_FOLDER_DETAILS;
+    }
+
+    /**
+     * Returns an instance of {@code EventDetails} that has its tag set to
+     * {@link Tag#FREEZE_TEAM_FOLDER_DETAILS}.
+     *
+     * <p> None </p>
+     *
+     * @param value  value to assign to this instance.
+     *
+     * @return Instance of {@code EventDetails} with its tag set to {@link
+     *     Tag#FREEZE_TEAM_FOLDER_DETAILS}.
+     *
+     * @throws IllegalArgumentException  if {@code value} is {@code null}.
+     */
+    public static EventDetails freezeTeamFolderDetails(FreezeTeamFolderDetails value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value is null");
+        }
+        return new EventDetails().withTagAndFreezeTeamFolderDetails(Tag.FREEZE_TEAM_FOLDER_DETAILS, value);
+    }
+
+    /**
+     * This instance must be tagged as {@link Tag#FREEZE_TEAM_FOLDER_DETAILS}.
+     *
+     * @return The {@link FreezeTeamFolderDetails} value associated with this
+     *     instance if {@link #isFreezeTeamFolderDetails} is {@code true}.
+     *
+     * @throws IllegalStateException  If {@link #isFreezeTeamFolderDetails} is
+     *     {@code false}.
+     */
+    public FreezeTeamFolderDetails getFreezeTeamFolderDetailsValue() {
+        if (this._tag != Tag.FREEZE_TEAM_FOLDER_DETAILS) {
+            throw new IllegalStateException("Invalid tag: required Tag.FREEZE_TEAM_FOLDER_DETAILS, but was Tag." + this._tag.name());
+        }
+        return freezeTeamFolderDetailsValue;
+    }
+
+    /**
+     * Returns {@code true} if this instance has the tag {@link
      * Tag#RETRIEVE_FROZEN_FILE_DETAILS}, {@code false} otherwise.
      *
      * @return {@code true} if this instance is tagged as {@link
@@ -44317,6 +44382,7 @@ public final class EventDetails {
             this.ssoRemoveCertDetailsValue,
             this.ssoRemoveLoginUrlDetailsValue,
             this.ssoRemoveLogoutUrlDetailsValue,
+            this.freezeTeamFolderDetailsValue,
             this.retrieveFrozenFileDetailsValue,
             this.teamFolderChangeStatusDetailsValue,
             this.teamFolderCreateDetailsValue,
@@ -45458,6 +45524,8 @@ public final class EventDetails {
                     return (this.ssoRemoveLoginUrlDetailsValue == other.ssoRemoveLoginUrlDetailsValue) || (this.ssoRemoveLoginUrlDetailsValue.equals(other.ssoRemoveLoginUrlDetailsValue));
                 case SSO_REMOVE_LOGOUT_URL_DETAILS:
                     return (this.ssoRemoveLogoutUrlDetailsValue == other.ssoRemoveLogoutUrlDetailsValue) || (this.ssoRemoveLogoutUrlDetailsValue.equals(other.ssoRemoveLogoutUrlDetailsValue));
+                case FREEZE_TEAM_FOLDER_DETAILS:
+                    return (this.freezeTeamFolderDetailsValue == other.freezeTeamFolderDetailsValue) || (this.freezeTeamFolderDetailsValue.equals(other.freezeTeamFolderDetailsValue));
                 case RETRIEVE_FROZEN_FILE_DETAILS:
                     return (this.retrieveFrozenFileDetailsValue == other.retrieveFrozenFileDetailsValue) || (this.retrieveFrozenFileDetailsValue.equals(other.retrieveFrozenFileDetailsValue));
                 case TEAM_FOLDER_CHANGE_STATUS_DETAILS:
@@ -49166,6 +49234,13 @@ public final class EventDetails {
                     g.writeEndObject();
                     break;
                 }
+                case FREEZE_TEAM_FOLDER_DETAILS: {
+                    g.writeStartObject();
+                    writeTag("freeze_team_folder_details", g);
+                    FreezeTeamFolderDetails.Serializer.INSTANCE.serialize(value.freezeTeamFolderDetailsValue, g, true);
+                    g.writeEndObject();
+                    break;
+                }
                 case RETRIEVE_FROZEN_FILE_DETAILS: {
                     g.writeStartObject();
                     writeTag("retrieve_frozen_file_details", g);
@@ -52775,6 +52850,11 @@ public final class EventDetails {
                 SsoRemoveLogoutUrlDetails fieldValue = null;
                 fieldValue = SsoRemoveLogoutUrlDetails.Serializer.INSTANCE.deserialize(p, true);
                 value = EventDetails.ssoRemoveLogoutUrlDetails(fieldValue);
+            }
+            else if ("freeze_team_folder_details".equals(tag)) {
+                FreezeTeamFolderDetails fieldValue = null;
+                fieldValue = FreezeTeamFolderDetails.Serializer.INSTANCE.deserialize(p, true);
+                value = EventDetails.freezeTeamFolderDetails(fieldValue);
             }
             else if ("retrieve_frozen_file_details".equals(tag)) {
                 RetrieveFrozenFileDetails fieldValue = null;

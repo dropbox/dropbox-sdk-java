@@ -1964,6 +1964,10 @@ public enum EventTypeArg {
      */
     SSO_REMOVE_LOGOUT_URL,
     /**
+     * (team_folders) Froze team folder
+     */
+    FREEZE_TEAM_FOLDER,
+    /**
      * (team_folders) Retrieved file from frozen folder
      */
     RETRIEVE_FROZEN_FILE,
@@ -4610,6 +4614,10 @@ public enum EventTypeArg {
                     g.writeString("sso_remove_logout_url");
                     break;
                 }
+                case FREEZE_TEAM_FOLDER: {
+                    g.writeString("freeze_team_folder");
+                    break;
+                }
                 case RETRIEVE_FROZEN_FILE: {
                     g.writeString("retrieve_frozen_file");
                     break;
@@ -6746,6 +6754,9 @@ public enum EventTypeArg {
             }
             else if ("sso_remove_logout_url".equals(tag)) {
                 value = EventTypeArg.SSO_REMOVE_LOGOUT_URL;
+            }
+            else if ("freeze_team_folder".equals(tag)) {
+                value = EventTypeArg.FREEZE_TEAM_FOLDER;
             }
             else if ("retrieve_frozen_file".equals(tag)) {
                 value = EventTypeArg.RETRIEVE_FROZEN_FILE;
