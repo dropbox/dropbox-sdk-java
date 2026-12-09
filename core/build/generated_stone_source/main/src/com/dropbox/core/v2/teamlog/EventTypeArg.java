@@ -1222,6 +1222,18 @@ public enum EventTypeArg {
      */
     PROTECT_REPORT_VIEW,
     /**
+     * (protect) Created a Dropbox Protect trusted collaborators list
+     */
+    PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED,
+    /**
+     * (protect) Deleted a Dropbox Protect trusted collaborators list
+     */
+    PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED,
+    /**
+     * (protect) Modified a Dropbox Protect trusted collaborators list
+     */
+    PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED,
+    /**
      * (reports) Created Classification report
      */
     CLASSIFICATION_CREATE_REPORT,
@@ -1951,6 +1963,14 @@ public enum EventTypeArg {
      * (sso) Removed sign-out URL for SSO
      */
     SSO_REMOVE_LOGOUT_URL,
+    /**
+     * (team_folders) Froze team folder
+     */
+    FREEZE_TEAM_FOLDER,
+    /**
+     * (team_folders) Retrieved file from frozen folder
+     */
+    RETRIEVE_FROZEN_FILE,
     /**
      * (team_folders) Changed archival status of team folder
      */
@@ -3878,6 +3898,18 @@ public enum EventTypeArg {
                     g.writeString("protect_report_view");
                     break;
                 }
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED: {
+                    g.writeString("protect_trusted_collaborators_list_created");
+                    break;
+                }
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED: {
+                    g.writeString("protect_trusted_collaborators_list_deleted");
+                    break;
+                }
+                case PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED: {
+                    g.writeString("protect_trusted_collaborators_list_modified");
+                    break;
+                }
                 case CLASSIFICATION_CREATE_REPORT: {
                     g.writeString("classification_create_report");
                     break;
@@ -4580,6 +4612,14 @@ public enum EventTypeArg {
                 }
                 case SSO_REMOVE_LOGOUT_URL: {
                     g.writeString("sso_remove_logout_url");
+                    break;
+                }
+                case FREEZE_TEAM_FOLDER: {
+                    g.writeString("freeze_team_folder");
+                    break;
+                }
+                case RETRIEVE_FROZEN_FILE: {
+                    g.writeString("retrieve_frozen_file");
                     break;
                 }
                 case TEAM_FOLDER_CHANGE_STATUS: {
@@ -6178,6 +6218,15 @@ public enum EventTypeArg {
             else if ("protect_report_view".equals(tag)) {
                 value = EventTypeArg.PROTECT_REPORT_VIEW;
             }
+            else if ("protect_trusted_collaborators_list_created".equals(tag)) {
+                value = EventTypeArg.PROTECT_TRUSTED_COLLABORATORS_LIST_CREATED;
+            }
+            else if ("protect_trusted_collaborators_list_deleted".equals(tag)) {
+                value = EventTypeArg.PROTECT_TRUSTED_COLLABORATORS_LIST_DELETED;
+            }
+            else if ("protect_trusted_collaborators_list_modified".equals(tag)) {
+                value = EventTypeArg.PROTECT_TRUSTED_COLLABORATORS_LIST_MODIFIED;
+            }
             else if ("classification_create_report".equals(tag)) {
                 value = EventTypeArg.CLASSIFICATION_CREATE_REPORT;
             }
@@ -6705,6 +6754,12 @@ public enum EventTypeArg {
             }
             else if ("sso_remove_logout_url".equals(tag)) {
                 value = EventTypeArg.SSO_REMOVE_LOGOUT_URL;
+            }
+            else if ("freeze_team_folder".equals(tag)) {
+                value = EventTypeArg.FREEZE_TEAM_FOLDER;
+            }
+            else if ("retrieve_frozen_file".equals(tag)) {
+                value = EventTypeArg.RETRIEVE_FROZEN_FILE;
             }
             else if ("team_folder_change_status".equals(tag)) {
                 value = EventTypeArg.TEAM_FOLDER_CHANGE_STATUS;
