@@ -1,33 +1,64 @@
-Please follow the steps in each one of the following sections to complete a release.
+# Releasing
 
-## Merge the Release to Trigger Publishing to Maven Central
- 1. Create new branch `release/X.Y.Z` (where X.Y.Z is the new version)
- 2. Update the top level [gradle.properties](gradle.properties) to a non-SNAPSHOT version.
- 3. Update the [CHANGELOG.md](CHANGELOG.md) for the impending release.
- 4. Update the [README.md](README.md) with the new version.
- 5. `git commit -am "Prepare for release X.Y.Z"` (where X.Y.Z is the new version)
- 6. Create a PR titled "Release vX.Y.Z"
- 7. Merge the PR after checks pass.  This will trigger our GitHub Action to publish to Maven Central.
- 8. This part below should be automated in CI, but if publishing fails, you will need to perform these steps manually
-     * Login to Sonatype to promote the artifacts https://central.sonatype.org/pages/releasing-the-deployment.html
-         * Click on Staging Repositories under Build Promotion
-         * Select all the Repositories that contain the content you want to release
-         * Click on Close and refresh until the Release button is active
-         * Click Release and submit
+Repository administrators publish stable Java and Android SDK releases from the
+GitHub Actions UI. Pushes to `main` continue to publish `-SNAPSHOT` builds only.
 
-## Tag the Release
- 1. Pull the latest code `git fetch origin` that was just merged with the stable version.
- 2. Check out the commit that landed `git checkout COMMIT_HASH`
- 3. Tag the commit with `git tag -a vX.Y.Z -m "Version X.Y.Z"` (where X.Y.Z is the new version)
- 4. Push the tag `git push origin vX.Y.Z`
+## Prepare the release
 
-## Preparing For Next Snapshot
- 1. Checkout the latest code from `main` into a new branch.
- 2. Update the top level [gradle.properties](gradle.properties) to the next `-SNAPSHOT` version.
- 3. `git commit -am "Prepare next development version"`
- 4. Create a PR with this commit and merge it.
+1. Merge the changes to release into `main`, including updates to `CHANGELOG.md`
+   and the dependency versions shown in `README.md`.
+2. Choose a stable semantic version `X.Y.Z`, without a `v` prefix. It must be
+   greater than the latest stable version tag, and `vX.Y.Z` must not exist.
+3. Keep `VERSION_NAME` in `gradle.properties` at the development `-SNAPSHOT`
+   version. The workflow overrides it for all release checks and publications;
+   there is no separate stable-version commit or post-release snapshot reset.
+   Bump the development snapshot in a normal pull request when appropriate.
 
-## Creating the Release on GitHub and Upload Artifacts
- 1. [Create a GitHub release](https://github.com/dropbox/dropbox-sdk-java/releases) with the title from the `vX.Y.Z` tag. Attach the sdk, -javadoc, and -sources .jar files that were [published to Maven Central](https://repo1.maven.org/maven2/com/dropbox/core/dropbox-core-sdk/).
- 2. Checkout the `gh-pages` branch. Add or replace the files within `https://github.com/dropbox/dropbox-sdk-java/tree/gh-pages` with the files inside the javadoc jar (You can unzip the javadoc jar after downloading from Maven Central).  Also update the root `index.html` to link to the new version documentation.  This page will be shown here: https://dropbox.github.io/dropbox-sdk-java/
- 3. Push these changes to the `gh-pages` branch on GitHub.
+## Run the release
+
+1. Open **Actions → Release → Run workflow**.
+2. Select **main** and enter the version, for example `8.1.0`.
+3. Run the workflow.
+
+The workflow requires a repository administrator, the upstream repository, and
+its latest `main` commit. Releases are serialized. Before creating the tag, it
+runs the existing CI build, generated-code check, binary API checks, dependency
+guard, unit tests, Javadoc generation, and integration tests for all three HTTP
+requestors and the examples. It checks that `main` has not advanced, then creates
+an annotated `vX.Y.Z` tag at the tested commit. Tags are never moved.
+
+The publishing job checks out that tag and verifies its commit. It signs and
+publishes both `com.dropbox.core:dropbox-core-sdk` and
+`com.dropbox.core:dropbox-android-sdk` to Maven Central, using the existing AWS
+OIDC role and Secrets Manager credentials. The workflow itself runs on `main`,
+including when publishing a tag checkout, to retain the branch-scoped OIDC
+identity. Release-event and tag-push triggers are intentionally not used.
+
+After Maven Central publication succeeds, the workflow creates a GitHub Release
+with generated notes and attaches the core JAR, Android AAR, and their source
+and Javadoc JARs. It calls the Documentation workflow directly, since a release
+created with `GITHUB_TOKEN` does not trigger another workflow automatically.
+
+Documentation preserves existing versions on `gh-pages`. Core Javadoc is
+published at `api-docs/vX.Y.Z/`, Android Javadoc at
+`api-docs/vX.Y.Z/android/`, and the root index gains a link to the version. The
+Javadoc comes from the release artifacts rather than a rebuild of `main`.
+
+## Recover from a failure
+
+- Before a tag is created, fix the issue and start a new Release run from the
+  latest `main` commit.
+- After a tag is created, preserve it and use **Re-run failed jobs** on the
+  original run. Re-running all jobs or starting a new run with the same version
+  is rejected by the existing-tag check.
+- If Maven publication fails, inspect its deployment in the Sonatype Central
+  Portal before retrying. A deployment may have succeeded despite a lost
+  response. Maven Central versions are immutable; do not try to overwrite a
+  published version. If it has already published, recover the subsequent
+  GitHub Release/artifact steps from that published version rather than
+  republishing it.
+- If GitHub Release creation succeeded despite an error response, inspect the
+  existing release and its assets before retrying that job.
+- If only documentation fails, run **Actions → Documentation → Run workflow**
+  from `main` with the same version. This downloads the existing GitHub Release
+  Javadoc assets and updates the documentation without publishing packages.

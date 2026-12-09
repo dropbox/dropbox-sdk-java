@@ -23,3 +23,9 @@ plugins {
 dependencyGuard {
     configuration("classpath")
 }
+
+// Keep archive names, OSGi metadata, project dependencies, and Maven coordinates
+// on the same version, including the release workflow's VERSION_NAME override.
+subprojects {
+    version = providers.gradleProperty('VERSION_NAME').get()
+}

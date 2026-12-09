@@ -1,0 +1,94 @@
+name: Documentation
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published stable version without v (for example, 8.1.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: java-sdk-documentation
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Validate documentation request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = dropbox/dropbox-sdk-java
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq '.permission')
+          test "$permission" = admin
+          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null
+
+      - name: Checkout documentation history
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+
+      # Download the Javadoc that was actually released, without rebuilding main.
+      - name: Download published Javadoc
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/javadoc"
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" \
+            --pattern "dropbox-core-sdk-$VERSION-javadoc.jar" \
+            --pattern "dropbox-android-sdk-$VERSION-javadoc.jar" \
+            --dir "$RUNNER_TEMP/javadoc"
+
+      - name: Update versioned API documentation and index
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          version = os.environ['VERSION']
+          archives = Path(os.environ['RUNNER_TEMP']) / 'javadoc'
+          destination = Path('api-docs') / f'v{version}'
+          for sdk, output in [('core', destination), ('android', destination / 'android')]:
+              with ZipFile(archives / f'dropbox-{sdk}-sdk-{version}-javadoc.jar') as archive:
+                  archive.extractall(output)
+              assert (output / 'index.html').is_file(), f'Missing {sdk} Javadoc index'
+          index = Path('index.html')
+          html = index.read_text()
+          link = f'<li><a href="api-docs/v{version}">v{version}</a></li>'
+          if f'href="api-docs/v{version}"' not in html:
+              assert '<ul>' in html, 'Documentation index has no version list'
+              index.write_text(html.replace('<ul>', f'<ul>\n        {link}', 1))
+          PY
+
+      - name: Publish documentation
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "api-docs/v$VERSION" index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Javadoc for v$VERSION"
+            git push origin HEAD:gh-pages
+          fi
