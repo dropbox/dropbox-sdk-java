@@ -35,8 +35,18 @@ jobs:
           test "$GITHUB_REPOSITORY" = dropbox/dropbox-sdk-java
           test "$GITHUB_REF" = refs/heads/main
           [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
-          permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq '.permission')
-          test "$permission" = admin
+          # This endpoint requires only Metadata: read (implicit in GITHUB_TOKEN):
+          # https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user
+          for actor in "$GITHUB_ACTOR" "$GITHUB_TRIGGERING_ACTOR"; do
+            if ! permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$actor/permission" --jq '.permission'); then
+              echo "Unable to verify repository permissions for $actor; refusing to publish documentation." >&2
+              exit 1
+            fi
+            if [[ "$permission" != admin ]]; then
+              echo "Only repository administrators may publish documentation ($actor has $permission permission)." >&2
+              exit 1
+            fi
+          done
           gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null
 
       - name: Checkout documentation history

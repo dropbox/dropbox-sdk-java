@@ -33,11 +33,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq '.permission')
-          if [[ "$permission" != admin ]]; then
-            echo "Only repository administrators may release (received $permission)." >&2
-            exit 1
-          fi
+          set -euo pipefail
+          # This endpoint requires only Metadata: read (implicit in GITHUB_TOKEN):
+          # https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user
+          for actor in "$GITHUB_ACTOR" "$GITHUB_TRIGGERING_ACTOR"; do
+            if ! permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$actor/permission" --jq '.permission'); then
+              echo "Unable to verify repository permissions for $actor; refusing to release." >&2
+              exit 1
+            fi
+            if [[ "$permission" != admin ]]; then
+              echo "Only repository administrators may release ($actor has $permission permission)." >&2
+              exit 1
+            fi
+          done
 
       - uses: actions/checkout@v7
         with:

@@ -21,8 +21,13 @@ GitHub Actions UI. Pushes to `main` continue to publish `-SNAPSHOT` builds only.
 3. Run the workflow.
 
 The workflow requires a repository administrator, the upstream repository, and
-its latest `main` commit. Releases are serialized. Before creating the tag, it
-runs the existing CI build, generated-code check, binary API checks, dependency
+its latest `main` commit. Both the original actor and the actor requesting a
+re-run must have administrator access. Permission lookup failures stop the run.
+The API endpoint requires only `Metadata: read`, which is implicit in
+`GITHUB_TOKEN`; CI exercises that lookup with its read-only token. No additional
+GitHub App token or environment approval is needed. Releases are serialized.
+Before creating the tag, it runs the existing CI build, generated-code check,
+binary API checks, dependency
 guard, unit tests, Javadoc generation, and integration tests for all three HTTP
 requestors and the examples. It checks that `main` has not advanced, then creates
 an annotated `vX.Y.Z` tag at the tested commit. Tags are never moved.
