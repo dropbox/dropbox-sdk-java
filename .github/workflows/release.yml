@@ -1,0 +1,217 @@
+name: Release
+run-name: Release ${{ inputs.version }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable version without v (for example, 8.1.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - name: Require main in the upstream repository
+        env:
+          RELEASE_REF: ${{ github.ref }}
+        run: |
+          test "$GITHUB_REPOSITORY" = dropbox/dropbox-sdk-java
+          test "$RELEASE_REF" = refs/heads/main
+
+      - name: Require a repository administrator
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # This endpoint requires only Metadata: read (implicit in GITHUB_TOKEN):
+          # https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user
+          for actor in "$GITHUB_ACTOR" "$GITHUB_TRIGGERING_ACTOR"; do
+            if ! permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$actor/permission" --jq '.permission'); then
+              echo "Unable to verify repository permissions for $actor; refusing to release." >&2
+              exit 1
+            fi
+            if [[ "$permission" != admin ]]; then
+              echo "Only repository administrators may release ($actor has $permission permission)." >&2
+              exit 1
+            fi
+          done
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate version and release target
+        id: version
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "Expected a stable version X.Y.Z without v or leading zeroes." >&2
+            exit 1
+          fi
+          latest_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          test "$GITHUB_SHA" = "$latest_sha"
+          remote_tag=$(git ls-remote --tags origin "refs/tags/v$VERSION")
+          if [[ -n "$remote_tag" ]]; then
+            echo "Tag v$VERSION already exists; retry failed jobs of its original run instead." >&2
+            exit 1
+          fi
+          latest=$(git tag --list | python3 -c '
+          import re, sys
+          versions = [tuple(map(int, t.strip()[1:].split("."))) for t in sys.stdin if re.fullmatch(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\n?", t)]
+          print(".".join(map(str, max(versions))) if versions else "")')
+          if [[ -n "$latest" ]]; then
+            python3 -c 'import sys; assert tuple(map(int, sys.argv[1].split("."))) > tuple(map(int, sys.argv[2].split("."))), "Version must exceed latest stable tag"' "$VERSION" "$latest"
+          fi
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+
+  checks:
+    needs: validate
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/check.yml
+    with:
+      release-version: ${{ inputs.version }}
+
+  tag:
+    needs: [validate, checks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Revalidate main and create immutable tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.validate.outputs.tag }}
+        run: |
+          set -euo pipefail
+          latest_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          if [[ "$GITHUB_SHA" != "$latest_sha" ]]; then
+            echo "main changed during checks; start a new release run." >&2
+            exit 1
+          fi
+          remote_tag=$(git ls-remote --tags origin "refs/tags/$TAG")
+          if [[ -n "$remote_tag" ]]; then
+            # A retry may follow a successful push whose response was lost.
+            git fetch origin "refs/tags/$TAG:refs/tags/$TAG"
+            test "$GITHUB_RUN_ATTEMPT" -gt 1
+            test "$(git rev-parse "$TAG^{commit}")" = "$GITHUB_SHA"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag -a "$TAG" "$GITHUB_SHA" -m "Version ${TAG#v}"
+          git push origin "refs/tags/$TAG"
+
+  publish:
+    needs: [validate, tag]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ORG_GRADLE_PROJECT_VERSION_NAME: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ needs.validate.outputs.tag }}
+          persist-credentials: false
+      - name: Verify release commit
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: gradle/actions/wrapper-validation@v6
+      - uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: '21'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ply six packaging
+      - run: chmod +x gradlew update-submodules && ./update-submodules
+      - name: Build release artifacts
+        run: ./gradlew :core:jar :core:sourcesJar :core:plainJavadocJar :android:bundleReleaseAar :android:sourceReleaseJar :android:javaDocReleaseJar --no-daemon --no-configuration-cache
+
+      - name: Collect release artifacts
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir release-artifacts
+          cp "core/build/libs/core-$VERSION.jar" "release-artifacts/dropbox-core-sdk-$VERSION.jar"
+          cp "core/build/libs/core-$VERSION-sources.jar" "release-artifacts/dropbox-core-sdk-$VERSION-sources.jar"
+          cp "core/build/libs/core-$VERSION-javadoc.jar" "release-artifacts/dropbox-core-sdk-$VERSION-javadoc.jar"
+          cp android/build/outputs/aar/android-release.aar "release-artifacts/dropbox-android-sdk-$VERSION.aar"
+          cp android/build/intermediates/source_jar/release/release-sources.jar "release-artifacts/dropbox-android-sdk-$VERSION-sources.jar"
+          cp android/build/intermediates/java_doc_jar/release/release-javadoc.jar "release-artifacts/dropbox-android-sdk-$VERSION-javadoc.jar"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-artifacts
+          path: release-artifacts/
+          overwrite: true
+          if-no-files-found: error
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::521590706193:role/oidc-github-dropbox-dropbox-sdk-java-branch-main
+          aws-region: us-west-2
+      - name: Get Maven Central and signing credentials
+        uses: aws-actions/aws-secretsmanager-get-secrets@v3
+        with:
+          secret-ids: |
+            OSSRH_USERNAME,sdk-release-maven-central-token-username
+            OSSRH_PASSWORD,sdk-release-maven-central-token-password
+            SIGNING_KEY,sdk-release-signing-key
+            SIGNING_PASSWORD,sdk-release-signing-password
+          parse-json-secrets: false
+      - name: Publish both SDKs to Maven Central
+        run: ./gradlew publishAndReleaseToMavenCentral --no-daemon --no-parallel --no-configuration-cache --stacktrace
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ env.OSSRH_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ env.OSSRH_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ env.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ env.SIGNING_PASSWORD }}
+
+  github-release:
+    needs: [validate, publish]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-artifacts
+          path: release-artifacts
+      - name: Create GitHub Release with published artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.validate.outputs.tag }}
+        run: |
+          gh release create "$TAG" release-artifacts/* \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "$TAG" --generate-notes
+
+  documentation:
+    needs: [github-release]
+    permissions:
+      contents: write
+    uses: ./.github/workflows/documentation.yml
+    with:
+      version: ${{ inputs.version }}

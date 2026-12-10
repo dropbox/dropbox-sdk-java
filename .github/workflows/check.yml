@@ -1,19 +1,48 @@
-# This workflow will build the project with Gradle, run integration tests, and release.
+# Build and test the SDK; pushes to main also publish snapshots.
 # Secret-backed jobs fetch credentials from AWS Secrets Manager using GitHub OIDC.
 
 name: Build, Check, Publish
 
 on:
+  workflow_call:
+    inputs:
+      release-version:
+        description: Version override for release checks
+        required: true
+        type: string
   push:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+
+permissions:
+  contents: read
+
+env:
+  RELEASE_VERSION: ${{ inputs.release-version }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
+
+    # Exercise the release gate's endpoint with the actual read-only Actions token.
+    - name: Verify release permission lookup
+      if: github.repository == 'dropbox/dropbox-sdk-java'
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        permission=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq '.permission')
+        case "$permission" in
+          admin|write|read|none) ;;
+          *) echo "Unexpected repository permission: $permission" >&2; exit 1 ;;
+        esac
+
+    - name: Set release version override
+      if: inputs.release-version != ''
+      run: echo "ORG_GRADLE_PROJECT_VERSION_NAME=$RELEASE_VERSION" >> "$GITHUB_ENV"
 
     - name: Gradle Wrapper Validation
       uses: gradle/actions/wrapper-validation@v6
@@ -66,6 +95,10 @@ jobs:
       contents: read
     steps:
     - uses: actions/checkout@v7
+
+    - name: Set release version override
+      if: inputs.release-version != ''
+      run: echo "ORG_GRADLE_PROJECT_VERSION_NAME=$RELEASE_VERSION" >> "$GITHUB_ENV"
 
     - name: Gradle Wrapper Validation
       uses: gradle/actions/wrapper-validation@v6
@@ -158,7 +191,7 @@ jobs:
 
   publish:
     runs-on: ubuntu-latest
-    if: github.repository == 'dropbox/dropbox-sdk-java' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.repository == 'dropbox/dropbox-sdk-java' && github.ref == 'refs/heads/main' && github.event_name == 'push'
     needs: [build, integration]
     permissions:
       id-token: write
@@ -206,7 +239,7 @@ jobs:
 
       - name: Retrieve version
         run: |
-          echo "VERSION_NAME=$(cat gradle.properties | grep -w "VERSION_NAME" | cut -d'=' -f2)" >> $GITHUB_ENV
+          echo "VERSION_NAME=$(cat gradle.properties | grep -w "VERSION_NAME" | cut -d'=' -f2)" >> "$GITHUB_ENV"
 
       - name: Check signing configuration
         run: ./gradlew :core:checkSigningConfiguration --no-daemon --no-parallel --no-configuration-cache --stacktrace
@@ -217,15 +250,6 @@ jobs:
       - name: Publish Snapshot to Maven Central
         run: ./gradlew publishToMavenCentral --no-daemon --no-parallel --no-configuration-cache --stacktrace
         if: "endsWith(env.VERSION_NAME, '-SNAPSHOT')"
-        env:
-          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ env.OSSRH_USERNAME }}
-          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ env.OSSRH_PASSWORD }}
-          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ env.SIGNING_KEY }}
-          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ env.SIGNING_PASSWORD }}
-
-      - name: Publish Release to Maven Central
-        run: ./gradlew publishAndReleaseToMavenCentral --no-daemon --no-parallel
-        if: "!endsWith(env.VERSION_NAME, '-SNAPSHOT')"
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ env.OSSRH_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ env.OSSRH_PASSWORD }}
