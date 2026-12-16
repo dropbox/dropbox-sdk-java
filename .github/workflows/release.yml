@@ -174,7 +174,7 @@ jobs:
           role-to-assume: arn:aws:iam::521590706193:role/oidc-github-dropbox-dropbox-sdk-java-branch-main
           aws-region: us-west-2
       - name: Get Maven Central and signing credentials
-        uses: aws-actions/aws-secretsmanager-get-secrets@v3
+        uses: aws-actions/aws-secretsmanager-get-secrets@v4
         with:
           secret-ids: |
             OSSRH_USERNAME,sdk-release-maven-central-token-username
