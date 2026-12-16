@@ -8358,6 +8358,12 @@ public class com/dropbox/core/v2/riviera/DbxAppDownloadTransformOutputBuilder : 
 	public fun start ()Lcom/dropbox/core/DbxDownloader;
 }
 
+public class com/dropbox/core/v2/riviera/DbxAppExtractAsyncBuilder {
+	public fun start ()Lcom/dropbox/core/v2/async/LaunchResultBase;
+	public fun withFileIdOrUrl (Lcom/dropbox/core/v2/riviera/FileIdOrUrl;)Lcom/dropbox/core/v2/riviera/DbxAppExtractAsyncBuilder;
+	public fun withUrlFileType (Ljava/lang/String;)Lcom/dropbox/core/v2/riviera/DbxAppExtractAsyncBuilder;
+}
+
 public class com/dropbox/core/v2/riviera/DbxAppGetKeyframesAsyncBuilder {
 	public fun start ()Lcom/dropbox/core/v2/async/LaunchResultBase;
 	public fun withFileIdOrUrl (Lcom/dropbox/core/v2/riviera/FileIdOrUrl;)Lcom/dropbox/core/v2/riviera/DbxAppGetKeyframesAsyncBuilder;
@@ -8393,7 +8399,7 @@ public class com/dropbox/core/v2/riviera/DbxAppRivieraRequests {
 	public fun downloadTransformOutput (Ljava/lang/String;)Lcom/dropbox/core/DbxDownloader;
 	public fun downloadTransformOutputBuilder (Ljava/lang/String;)Lcom/dropbox/core/v2/riviera/DbxAppDownloadTransformOutputBuilder;
 	public fun extractAsync (Lcom/dropbox/core/v2/riviera/ExtractType;)Lcom/dropbox/core/v2/async/LaunchResultBase;
-	public fun extractAsync (Lcom/dropbox/core/v2/riviera/ExtractType;Lcom/dropbox/core/v2/riviera/FileIdOrUrl;)Lcom/dropbox/core/v2/async/LaunchResultBase;
+	public fun extractAsyncBuilder (Lcom/dropbox/core/v2/riviera/ExtractType;)Lcom/dropbox/core/v2/riviera/DbxAppExtractAsyncBuilder;
 	public fun extractAsyncCheck (Ljava/lang/String;)Lcom/dropbox/core/v2/riviera/ExtractAsyncCheckResult;
 	public fun getKeyframesAsync ()Lcom/dropbox/core/v2/async/LaunchResultBase;
 	public fun getKeyframesAsyncBuilder ()Lcom/dropbox/core/v2/riviera/DbxAppGetKeyframesAsyncBuilder;
@@ -8420,6 +8426,12 @@ public class com/dropbox/core/v2/riviera/DbxAppRivieraRequests {
 
 public class com/dropbox/core/v2/riviera/DbxUserDownloadTransformOutputBuilder : com/dropbox/core/v2/DbxDownloadStyleBuilder {
 	public fun start ()Lcom/dropbox/core/DbxDownloader;
+}
+
+public class com/dropbox/core/v2/riviera/DbxUserExtractAsyncBuilder {
+	public fun start ()Lcom/dropbox/core/v2/async/LaunchResultBase;
+	public fun withFileIdOrUrl (Lcom/dropbox/core/v2/riviera/FileIdOrUrl;)Lcom/dropbox/core/v2/riviera/DbxUserExtractAsyncBuilder;
+	public fun withUrlFileType (Ljava/lang/String;)Lcom/dropbox/core/v2/riviera/DbxUserExtractAsyncBuilder;
 }
 
 public class com/dropbox/core/v2/riviera/DbxUserGetKeyframesAsyncBuilder {
@@ -8457,7 +8469,7 @@ public class com/dropbox/core/v2/riviera/DbxUserRivieraRequests {
 	public fun downloadTransformOutput (Ljava/lang/String;)Lcom/dropbox/core/DbxDownloader;
 	public fun downloadTransformOutputBuilder (Ljava/lang/String;)Lcom/dropbox/core/v2/riviera/DbxUserDownloadTransformOutputBuilder;
 	public fun extractAsync (Lcom/dropbox/core/v2/riviera/ExtractType;)Lcom/dropbox/core/v2/async/LaunchResultBase;
-	public fun extractAsync (Lcom/dropbox/core/v2/riviera/ExtractType;Lcom/dropbox/core/v2/riviera/FileIdOrUrl;)Lcom/dropbox/core/v2/async/LaunchResultBase;
+	public fun extractAsyncBuilder (Lcom/dropbox/core/v2/riviera/ExtractType;)Lcom/dropbox/core/v2/riviera/DbxUserExtractAsyncBuilder;
 	public fun extractAsyncCheck (Ljava/lang/String;)Lcom/dropbox/core/v2/riviera/ExtractAsyncCheckResult;
 	public fun getKeyframesAsync ()Lcom/dropbox/core/v2/async/LaunchResultBase;
 	public fun getKeyframesAsyncBuilder ()Lcom/dropbox/core/v2/riviera/DbxUserGetKeyframesAsyncBuilder;
