@@ -2034,6 +2034,10 @@ public final class EventType {
          */
         TEAM_SELECTIVE_SYNC_SETTINGS_CHANGED, // TeamSelectiveSyncSettingsChangedType
         /**
+         * (team_folders) Thawed team folder
+         */
+        THAW_TEAM_FOLDER, // ThawTeamFolderType
+        /**
          * (team_policies) Changed account capture setting on team domain
          */
         ACCOUNT_CAPTURE_CHANGE_POLICY, // AccountCaptureChangePolicyType
@@ -3240,6 +3244,7 @@ public final class EventType {
     private TeamFolderSpaceLimitsChangeLimitType teamFolderSpaceLimitsChangeLimitValue;
     private TeamFolderSpaceLimitsChangeNotificationTargetType teamFolderSpaceLimitsChangeNotificationTargetValue;
     private TeamSelectiveSyncSettingsChangedType teamSelectiveSyncSettingsChangedValue;
+    private ThawTeamFolderType thawTeamFolderValue;
     private AccountCaptureChangePolicyType accountCaptureChangePolicyValue;
     private AdminEmailRemindersChangedType adminEmailRemindersChangedValue;
     private AiThirdPartySharingDropboxBasePolicyChangedType aiThirdPartySharingDropboxBasePolicyChangedValue;
@@ -11721,6 +11726,23 @@ public final class EventType {
         EventType result = new EventType();
         result._tag = _tag;
         result.teamSelectiveSyncSettingsChangedValue = teamSelectiveSyncSettingsChangedValue;
+        return result;
+    }
+
+    /**
+     * The type of the event with description.
+     *
+     * @param thawTeamFolderValue  (team_folders) Thawed team folder. Must not
+     *     be {@code null}.
+     * @param _tag  Discriminating tag for this instance.
+     *
+     * @throws IllegalArgumentException  If any argument does not meet its
+     *     preconditions.
+     */
+    private EventType withTagAndThawTeamFolder(Tag _tag, ThawTeamFolderType thawTeamFolderValue) {
+        EventType result = new EventType();
+        result._tag = _tag;
+        result.thawTeamFolderValue = thawTeamFolderValue;
         return result;
     }
 
@@ -39092,6 +39114,55 @@ public final class EventType {
 
     /**
      * Returns {@code true} if this instance has the tag {@link
+     * Tag#THAW_TEAM_FOLDER}, {@code false} otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#THAW_TEAM_FOLDER}, {@code false} otherwise.
+     */
+    public boolean isThawTeamFolder() {
+        return this._tag == Tag.THAW_TEAM_FOLDER;
+    }
+
+    /**
+     * Returns an instance of {@code EventType} that has its tag set to {@link
+     * Tag#THAW_TEAM_FOLDER}.
+     *
+     * <p> (team_folders) Thawed team folder </p>
+     *
+     * @param value  value to assign to this instance.
+     *
+     * @return Instance of {@code EventType} with its tag set to {@link
+     *     Tag#THAW_TEAM_FOLDER}.
+     *
+     * @throws IllegalArgumentException  if {@code value} is {@code null}.
+     */
+    public static EventType thawTeamFolder(ThawTeamFolderType value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value is null");
+        }
+        return new EventType().withTagAndThawTeamFolder(Tag.THAW_TEAM_FOLDER, value);
+    }
+
+    /**
+     * (team_folders) Thawed team folder
+     *
+     * <p> This instance must be tagged as {@link Tag#THAW_TEAM_FOLDER}. </p>
+     *
+     * @return The {@link ThawTeamFolderType} value associated with this
+     *     instance if {@link #isThawTeamFolder} is {@code true}.
+     *
+     * @throws IllegalStateException  If {@link #isThawTeamFolder} is {@code
+     *     false}.
+     */
+    public ThawTeamFolderType getThawTeamFolderValue() {
+        if (this._tag != Tag.THAW_TEAM_FOLDER) {
+            throw new IllegalStateException("Invalid tag: required Tag.THAW_TEAM_FOLDER, but was Tag." + this._tag.name());
+        }
+        return thawTeamFolderValue;
+    }
+
+    /**
+     * Returns {@code true} if this instance has the tag {@link
      * Tag#ACCOUNT_CAPTURE_CHANGE_POLICY}, {@code false} otherwise.
      *
      * @return {@code true} if this instance is tagged as {@link
@@ -47961,6 +48032,7 @@ public final class EventType {
             this.teamFolderSpaceLimitsChangeLimitValue,
             this.teamFolderSpaceLimitsChangeNotificationTargetValue,
             this.teamSelectiveSyncSettingsChangedValue,
+            this.thawTeamFolderValue,
             this.accountCaptureChangePolicyValue,
             this.adminEmailRemindersChangedValue,
             this.aiThirdPartySharingDropboxBasePolicyChangedValue,
@@ -49113,6 +49185,8 @@ public final class EventType {
                     return (this.teamFolderSpaceLimitsChangeNotificationTargetValue == other.teamFolderSpaceLimitsChangeNotificationTargetValue) || (this.teamFolderSpaceLimitsChangeNotificationTargetValue.equals(other.teamFolderSpaceLimitsChangeNotificationTargetValue));
                 case TEAM_SELECTIVE_SYNC_SETTINGS_CHANGED:
                     return (this.teamSelectiveSyncSettingsChangedValue == other.teamSelectiveSyncSettingsChangedValue) || (this.teamSelectiveSyncSettingsChangedValue.equals(other.teamSelectiveSyncSettingsChangedValue));
+                case THAW_TEAM_FOLDER:
+                    return (this.thawTeamFolderValue == other.thawTeamFolderValue) || (this.thawTeamFolderValue.equals(other.thawTeamFolderValue));
                 case ACCOUNT_CAPTURE_CHANGE_POLICY:
                     return (this.accountCaptureChangePolicyValue == other.accountCaptureChangePolicyValue) || (this.accountCaptureChangePolicyValue.equals(other.accountCaptureChangePolicyValue));
                 case ADMIN_EMAIL_REMINDERS_CHANGED:
@@ -52876,6 +52950,13 @@ public final class EventType {
                     g.writeEndObject();
                     break;
                 }
+                case THAW_TEAM_FOLDER: {
+                    g.writeStartObject();
+                    writeTag("thaw_team_folder", g);
+                    ThawTeamFolderType.Serializer.INSTANCE.serialize(value.thawTeamFolderValue, g, true);
+                    g.writeEndObject();
+                    break;
+                }
                 case ACCOUNT_CAPTURE_CHANGE_POLICY: {
                     g.writeStartObject();
                     writeTag("account_capture_change_policy", g);
@@ -56463,6 +56544,11 @@ public final class EventType {
                 TeamSelectiveSyncSettingsChangedType fieldValue = null;
                 fieldValue = TeamSelectiveSyncSettingsChangedType.Serializer.INSTANCE.deserialize(p, true);
                 value = EventType.teamSelectiveSyncSettingsChanged(fieldValue);
+            }
+            else if ("thaw_team_folder".equals(tag)) {
+                ThawTeamFolderType fieldValue = null;
+                fieldValue = ThawTeamFolderType.Serializer.INSTANCE.deserialize(p, true);
+                value = EventType.thawTeamFolder(fieldValue);
             }
             else if ("account_capture_change_policy".equals(tag)) {
                 AccountCaptureChangePolicyType fieldValue = null;

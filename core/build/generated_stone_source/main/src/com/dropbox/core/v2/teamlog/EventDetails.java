@@ -521,6 +521,7 @@ public final class EventDetails {
         TEAM_FOLDER_SPACE_LIMITS_CHANGE_LIMIT_DETAILS, // TeamFolderSpaceLimitsChangeLimitDetails
         TEAM_FOLDER_SPACE_LIMITS_CHANGE_NOTIFICATION_TARGET_DETAILS, // TeamFolderSpaceLimitsChangeNotificationTargetDetails
         TEAM_SELECTIVE_SYNC_SETTINGS_CHANGED_DETAILS, // TeamSelectiveSyncSettingsChangedDetails
+        THAW_TEAM_FOLDER_DETAILS, // ThawTeamFolderDetails
         ACCOUNT_CAPTURE_CHANGE_POLICY_DETAILS, // AccountCaptureChangePolicyDetails
         ADMIN_EMAIL_REMINDERS_CHANGED_DETAILS, // AdminEmailRemindersChangedDetails
         AI_THIRD_PARTY_SHARING_DROPBOX_BASE_POLICY_CHANGED_DETAILS, // AiThirdPartySharingDropboxBasePolicyChangedDetails
@@ -1195,6 +1196,7 @@ public final class EventDetails {
     private TeamFolderSpaceLimitsChangeLimitDetails teamFolderSpaceLimitsChangeLimitDetailsValue;
     private TeamFolderSpaceLimitsChangeNotificationTargetDetails teamFolderSpaceLimitsChangeNotificationTargetDetailsValue;
     private TeamSelectiveSyncSettingsChangedDetails teamSelectiveSyncSettingsChangedDetailsValue;
+    private ThawTeamFolderDetails thawTeamFolderDetailsValue;
     private AccountCaptureChangePolicyDetails accountCaptureChangePolicyDetailsValue;
     private AdminEmailRemindersChangedDetails adminEmailRemindersChangedDetailsValue;
     private AiThirdPartySharingDropboxBasePolicyChangedDetails aiThirdPartySharingDropboxBasePolicyChangedDetailsValue;
@@ -9290,6 +9292,22 @@ public final class EventDetails {
         EventDetails result = new EventDetails();
         result._tag = _tag;
         result.teamSelectiveSyncSettingsChangedDetailsValue = teamSelectiveSyncSettingsChangedDetailsValue;
+        return result;
+    }
+
+    /**
+     * Additional fields depending on the event type.
+     *
+     * @param thawTeamFolderDetailsValue  Must not be {@code null}.
+     * @param _tag  Discriminating tag for this instance.
+     *
+     * @throws IllegalArgumentException  If any argument does not meet its
+     *     preconditions.
+     */
+    private EventDetails withTagAndThawTeamFolderDetails(Tag _tag, ThawTeamFolderDetails thawTeamFolderDetailsValue) {
+        EventDetails result = new EventDetails();
+        result._tag = _tag;
+        result.thawTeamFolderDetailsValue = thawTeamFolderDetailsValue;
         return result;
     }
 
@@ -35763,6 +35781,53 @@ public final class EventDetails {
 
     /**
      * Returns {@code true} if this instance has the tag {@link
+     * Tag#THAW_TEAM_FOLDER_DETAILS}, {@code false} otherwise.
+     *
+     * @return {@code true} if this instance is tagged as {@link
+     *     Tag#THAW_TEAM_FOLDER_DETAILS}, {@code false} otherwise.
+     */
+    public boolean isThawTeamFolderDetails() {
+        return this._tag == Tag.THAW_TEAM_FOLDER_DETAILS;
+    }
+
+    /**
+     * Returns an instance of {@code EventDetails} that has its tag set to
+     * {@link Tag#THAW_TEAM_FOLDER_DETAILS}.
+     *
+     * <p> None </p>
+     *
+     * @param value  value to assign to this instance.
+     *
+     * @return Instance of {@code EventDetails} with its tag set to {@link
+     *     Tag#THAW_TEAM_FOLDER_DETAILS}.
+     *
+     * @throws IllegalArgumentException  if {@code value} is {@code null}.
+     */
+    public static EventDetails thawTeamFolderDetails(ThawTeamFolderDetails value) {
+        if (value == null) {
+            throw new IllegalArgumentException("Value is null");
+        }
+        return new EventDetails().withTagAndThawTeamFolderDetails(Tag.THAW_TEAM_FOLDER_DETAILS, value);
+    }
+
+    /**
+     * This instance must be tagged as {@link Tag#THAW_TEAM_FOLDER_DETAILS}.
+     *
+     * @return The {@link ThawTeamFolderDetails} value associated with this
+     *     instance if {@link #isThawTeamFolderDetails} is {@code true}.
+     *
+     * @throws IllegalStateException  If {@link #isThawTeamFolderDetails} is
+     *     {@code false}.
+     */
+    public ThawTeamFolderDetails getThawTeamFolderDetailsValue() {
+        if (this._tag != Tag.THAW_TEAM_FOLDER_DETAILS) {
+            throw new IllegalStateException("Invalid tag: required Tag.THAW_TEAM_FOLDER_DETAILS, but was Tag." + this._tag.name());
+        }
+        return thawTeamFolderDetailsValue;
+    }
+
+    /**
+     * Returns {@code true} if this instance has the tag {@link
      * Tag#ACCOUNT_CAPTURE_CHANGE_POLICY_DETAILS}, {@code false} otherwise.
      *
      * @return {@code true} if this instance is tagged as {@link
@@ -44393,6 +44458,7 @@ public final class EventDetails {
             this.teamFolderSpaceLimitsChangeLimitDetailsValue,
             this.teamFolderSpaceLimitsChangeNotificationTargetDetailsValue,
             this.teamSelectiveSyncSettingsChangedDetailsValue,
+            this.thawTeamFolderDetailsValue,
             this.accountCaptureChangePolicyDetailsValue,
             this.adminEmailRemindersChangedDetailsValue,
             this.aiThirdPartySharingDropboxBasePolicyChangedDetailsValue,
@@ -45546,6 +45612,8 @@ public final class EventDetails {
                     return (this.teamFolderSpaceLimitsChangeNotificationTargetDetailsValue == other.teamFolderSpaceLimitsChangeNotificationTargetDetailsValue) || (this.teamFolderSpaceLimitsChangeNotificationTargetDetailsValue.equals(other.teamFolderSpaceLimitsChangeNotificationTargetDetailsValue));
                 case TEAM_SELECTIVE_SYNC_SETTINGS_CHANGED_DETAILS:
                     return (this.teamSelectiveSyncSettingsChangedDetailsValue == other.teamSelectiveSyncSettingsChangedDetailsValue) || (this.teamSelectiveSyncSettingsChangedDetailsValue.equals(other.teamSelectiveSyncSettingsChangedDetailsValue));
+                case THAW_TEAM_FOLDER_DETAILS:
+                    return (this.thawTeamFolderDetailsValue == other.thawTeamFolderDetailsValue) || (this.thawTeamFolderDetailsValue.equals(other.thawTeamFolderDetailsValue));
                 case ACCOUNT_CAPTURE_CHANGE_POLICY_DETAILS:
                     return (this.accountCaptureChangePolicyDetailsValue == other.accountCaptureChangePolicyDetailsValue) || (this.accountCaptureChangePolicyDetailsValue.equals(other.accountCaptureChangePolicyDetailsValue));
                 case ADMIN_EMAIL_REMINDERS_CHANGED_DETAILS:
@@ -49311,6 +49379,13 @@ public final class EventDetails {
                     g.writeEndObject();
                     break;
                 }
+                case THAW_TEAM_FOLDER_DETAILS: {
+                    g.writeStartObject();
+                    writeTag("thaw_team_folder_details", g);
+                    ThawTeamFolderDetails.Serializer.INSTANCE.serialize(value.thawTeamFolderDetailsValue, g, true);
+                    g.writeEndObject();
+                    break;
+                }
                 case ACCOUNT_CAPTURE_CHANGE_POLICY_DETAILS: {
                     g.writeStartObject();
                     writeTag("account_capture_change_policy_details", g);
@@ -52905,6 +52980,11 @@ public final class EventDetails {
                 TeamSelectiveSyncSettingsChangedDetails fieldValue = null;
                 fieldValue = TeamSelectiveSyncSettingsChangedDetails.Serializer.INSTANCE.deserialize(p, true);
                 value = EventDetails.teamSelectiveSyncSettingsChangedDetails(fieldValue);
+            }
+            else if ("thaw_team_folder_details".equals(tag)) {
+                ThawTeamFolderDetails fieldValue = null;
+                fieldValue = ThawTeamFolderDetails.Serializer.INSTANCE.deserialize(p, true);
+                value = EventDetails.thawTeamFolderDetails(fieldValue);
             }
             else if ("account_capture_change_policy_details".equals(tag)) {
                 AccountCaptureChangePolicyDetails fieldValue = null;
