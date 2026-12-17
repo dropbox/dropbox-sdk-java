@@ -2008,6 +2008,10 @@ public enum EventTypeArg {
      */
     TEAM_SELECTIVE_SYNC_SETTINGS_CHANGED,
     /**
+     * (team_folders) Thawed team folder
+     */
+    THAW_TEAM_FOLDER,
+    /**
      * (team_policies) Changed account capture setting on team domain
      */
     ACCOUNT_CAPTURE_CHANGE_POLICY,
@@ -4658,6 +4662,10 @@ public enum EventTypeArg {
                     g.writeString("team_selective_sync_settings_changed");
                     break;
                 }
+                case THAW_TEAM_FOLDER: {
+                    g.writeString("thaw_team_folder");
+                    break;
+                }
                 case ACCOUNT_CAPTURE_CHANGE_POLICY: {
                     g.writeString("account_capture_change_policy");
                     break;
@@ -6787,6 +6795,9 @@ public enum EventTypeArg {
             }
             else if ("team_selective_sync_settings_changed".equals(tag)) {
                 value = EventTypeArg.TEAM_SELECTIVE_SYNC_SETTINGS_CHANGED;
+            }
+            else if ("thaw_team_folder".equals(tag)) {
+                value = EventTypeArg.THAW_TEAM_FOLDER;
             }
             else if ("account_capture_change_policy".equals(tag)) {
                 value = EventTypeArg.ACCOUNT_CAPTURE_CHANGE_POLICY;

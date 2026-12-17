@@ -22231,6 +22231,7 @@ public final class com/dropbox/core/v2/teamlog/EventDetails {
 	public fun getTfaRemoveExceptionDetailsValue ()Lcom/dropbox/core/v2/teamlog/TfaRemoveExceptionDetails;
 	public fun getTfaRemoveSecurityKeyDetailsValue ()Lcom/dropbox/core/v2/teamlog/TfaRemoveSecurityKeyDetails;
 	public fun getTfaResetDetailsValue ()Lcom/dropbox/core/v2/teamlog/TfaResetDetails;
+	public fun getThawTeamFolderDetailsValue ()Lcom/dropbox/core/v2/teamlog/ThawTeamFolderDetails;
 	public fun getTopLevelContentPolicyChangedDetailsValue ()Lcom/dropbox/core/v2/teamlog/TopLevelContentPolicyChangedDetails;
 	public fun getTwoAccountChangePolicyDetailsValue ()Lcom/dropbox/core/v2/teamlog/TwoAccountChangePolicyDetails;
 	public fun getUndoNamingConventionDetailsValue ()Lcom/dropbox/core/v2/teamlog/UndoNamingConventionDetails;
@@ -22917,6 +22918,7 @@ public final class com/dropbox/core/v2/teamlog/EventDetails {
 	public fun isTfaRemoveExceptionDetails ()Z
 	public fun isTfaRemoveSecurityKeyDetails ()Z
 	public fun isTfaResetDetails ()Z
+	public fun isThawTeamFolderDetails ()Z
 	public fun isTopLevelContentPolicyChangedDetails ()Z
 	public fun isTwoAccountChangePolicyDetails ()Z
 	public fun isUndoNamingConventionDetails ()Z
@@ -23334,6 +23336,7 @@ public final class com/dropbox/core/v2/teamlog/EventDetails {
 	public static fun tfaRemoveExceptionDetails (Lcom/dropbox/core/v2/teamlog/TfaRemoveExceptionDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun tfaRemoveSecurityKeyDetails (Lcom/dropbox/core/v2/teamlog/TfaRemoveSecurityKeyDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public static fun tfaResetDetails (Lcom/dropbox/core/v2/teamlog/TfaResetDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
+	public static fun thawTeamFolderDetails (Lcom/dropbox/core/v2/teamlog/ThawTeamFolderDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
 	public fun toString ()Ljava/lang/String;
 	public fun toStringMultiline ()Ljava/lang/String;
 	public static fun topLevelContentPolicyChangedDetails (Lcom/dropbox/core/v2/teamlog/TopLevelContentPolicyChangedDetails;)Lcom/dropbox/core/v2/teamlog/EventDetails;
@@ -23989,6 +23992,7 @@ public final class com/dropbox/core/v2/teamlog/EventDetails$Tag : java/lang/Enum
 	public static final field TFA_REMOVE_EXCEPTION_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field TFA_REMOVE_SECURITY_KEY_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field TFA_RESET_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
+	public static final field THAW_TEAM_FOLDER_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field TOP_LEVEL_CONTENT_POLICY_CHANGED_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field TWO_ACCOUNT_CHANGE_POLICY_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
 	public static final field UNDO_NAMING_CONVENTION_DETAILS Lcom/dropbox/core/v2/teamlog/EventDetails$Tag;
@@ -24842,6 +24846,7 @@ public final class com/dropbox/core/v2/teamlog/EventType {
 	public fun getTfaRemoveExceptionValue ()Lcom/dropbox/core/v2/teamlog/TfaRemoveExceptionType;
 	public fun getTfaRemoveSecurityKeyValue ()Lcom/dropbox/core/v2/teamlog/TfaRemoveSecurityKeyType;
 	public fun getTfaResetValue ()Lcom/dropbox/core/v2/teamlog/TfaResetType;
+	public fun getThawTeamFolderValue ()Lcom/dropbox/core/v2/teamlog/ThawTeamFolderType;
 	public fun getTopLevelContentPolicyChangedValue ()Lcom/dropbox/core/v2/teamlog/TopLevelContentPolicyChangedType;
 	public fun getTwoAccountChangePolicyValue ()Lcom/dropbox/core/v2/teamlog/TwoAccountChangePolicyType;
 	public fun getUndoNamingConventionValue ()Lcom/dropbox/core/v2/teamlog/UndoNamingConventionType;
@@ -25527,6 +25532,7 @@ public final class com/dropbox/core/v2/teamlog/EventType {
 	public fun isTfaRemoveException ()Z
 	public fun isTfaRemoveSecurityKey ()Z
 	public fun isTfaReset ()Z
+	public fun isThawTeamFolder ()Z
 	public fun isTopLevelContentPolicyChanged ()Z
 	public fun isTwoAccountChangePolicy ()Z
 	public fun isUndoNamingConvention ()Z
@@ -25943,6 +25949,7 @@ public final class com/dropbox/core/v2/teamlog/EventType {
 	public static fun tfaRemoveException (Lcom/dropbox/core/v2/teamlog/TfaRemoveExceptionType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun tfaRemoveSecurityKey (Lcom/dropbox/core/v2/teamlog/TfaRemoveSecurityKeyType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public static fun tfaReset (Lcom/dropbox/core/v2/teamlog/TfaResetType;)Lcom/dropbox/core/v2/teamlog/EventType;
+	public static fun thawTeamFolder (Lcom/dropbox/core/v2/teamlog/ThawTeamFolderType;)Lcom/dropbox/core/v2/teamlog/EventType;
 	public fun toString ()Ljava/lang/String;
 	public fun toStringMultiline ()Ljava/lang/String;
 	public static fun topLevelContentPolicyChanged (Lcom/dropbox/core/v2/teamlog/TopLevelContentPolicyChangedType;)Lcom/dropbox/core/v2/teamlog/EventType;
@@ -26597,6 +26604,7 @@ public final class com/dropbox/core/v2/teamlog/EventType$Tag : java/lang/Enum {
 	public static final field TFA_REMOVE_EXCEPTION Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field TFA_REMOVE_SECURITY_KEY Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field TFA_RESET Lcom/dropbox/core/v2/teamlog/EventType$Tag;
+	public static final field THAW_TEAM_FOLDER Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field TOP_LEVEL_CONTENT_POLICY_CHANGED Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field TWO_ACCOUNT_CHANGE_POLICY Lcom/dropbox/core/v2/teamlog/EventType$Tag;
 	public static final field UNDO_NAMING_CONVENTION Lcom/dropbox/core/v2/teamlog/EventType$Tag;
@@ -27251,6 +27259,7 @@ public final class com/dropbox/core/v2/teamlog/EventTypeArg : java/lang/Enum {
 	public static final field TFA_REMOVE_EXCEPTION Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field TFA_REMOVE_SECURITY_KEY Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field TFA_RESET Lcom/dropbox/core/v2/teamlog/EventTypeArg;
+	public static final field THAW_TEAM_FOLDER Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field TOP_LEVEL_CONTENT_POLICY_CHANGED Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field TWO_ACCOUNT_CHANGE_POLICY Lcom/dropbox/core/v2/teamlog/EventTypeArg;
 	public static final field UNDO_NAMING_CONVENTION Lcom/dropbox/core/v2/teamlog/EventTypeArg;
@@ -40507,6 +40516,24 @@ public class com/dropbox/core/v2/teamlog/TfaResetDetails {
 }
 
 public class com/dropbox/core/v2/teamlog/TfaResetType {
+	protected final field description Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getDescription ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun toStringMultiline ()Ljava/lang/String;
+}
+
+public class com/dropbox/core/v2/teamlog/ThawTeamFolderDetails {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun toStringMultiline ()Ljava/lang/String;
+}
+
+public class com/dropbox/core/v2/teamlog/ThawTeamFolderType {
 	protected final field description Ljava/lang/String;
 	public fun <init> (Ljava/lang/String;)V
 	public fun equals (Ljava/lang/Object;)Z
